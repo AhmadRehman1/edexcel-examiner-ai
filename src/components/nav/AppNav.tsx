@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase/client';
 import {
   LayoutDashboard, PenLine, FolderOpen, BarChart3,
   BookOpen, FileQuestion, Search, Target, AlertCircle,
-  LogOut,
+  Timer, ClipboardList, LogOut,
 } from 'lucide-react';
 
 const MAIN_NAV = [
@@ -14,6 +14,11 @@ const MAIN_NAV = [
   { href: '/',          label: 'New Essay',    icon: PenLine         },
   { href: '/history',   label: 'My Essays',    icon: FolderOpen      },
   { href: '/analytics', label: 'Analytics',    icon: BarChart3       },
+] as const;
+
+const PRACTICE_NAV = [
+  { href: '/practice', label: 'Timed Practice', icon: Timer         },
+  { href: '/mock',     label: 'Mock Exam',       icon: ClipboardList },
 ] as const;
 
 const RESOURCE_NAV = [
@@ -88,6 +93,35 @@ export default function AppNav({ userEmail }: { userEmail: string }) {
                 >
                   <Icon size={15} style={{ color: active ? '#1e3a5f' : '#64748b', flexShrink: 0 }} />
                   <span style={{ fontSize: 13.5, fontWeight: active ? 600 : 400, color: active ? '#1e3a5f' : '#374151' }}>
+                    {label}
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* Practice section */}
+        <div style={{ marginBottom: 20 }}>
+          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#94a3b8', padding: '0 8px', marginBottom: 4 }}>
+            Practice
+          </div>
+          {PRACTICE_NAV.map(({ href, label, icon: Icon }) => {
+            const active = isActive(href);
+            return (
+              <Link key={href} href={href} style={{ textDecoration: 'none' }}>
+                <div style={{
+                  display: 'flex', alignItems: 'center', gap: 10,
+                  padding: '7px 10px', borderRadius: 7, marginBottom: 1,
+                  background: active ? '#eff6ff' : 'transparent',
+                  borderLeft: active ? '3px solid #1e3a5f' : '3px solid transparent',
+                  cursor: 'pointer', transition: 'background 0.1s',
+                }}
+                  onMouseEnter={e => { if (!active) (e.currentTarget as HTMLElement).style.background = '#f8fafc'; }}
+                  onMouseLeave={e => { if (!active) (e.currentTarget as HTMLElement).style.background = 'transparent'; }}
+                >
+                  <Icon size={14} style={{ color: active ? '#1e3a5f' : '#94a3b8', flexShrink: 0 }} />
+                  <span style={{ fontSize: 13, fontWeight: active ? 600 : 400, color: active ? '#1e3a5f' : '#64748b' }}>
                     {label}
                   </span>
                 </div>
