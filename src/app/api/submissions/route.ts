@@ -1,15 +1,13 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
+import { createServiceClient } from '@/lib/supabase/server';
 
 export async function GET() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  const supabase = await createServiceClient();
 
   const { data, error } = await supabase
     .from('submissions')
     .select('id, question_text, paper_type, mark_tariff, theme, command_word, total_mark, max_marks, percentage, level_awarded, grade_equivalent, created_at')
-    .eq('user_id', user.id)
+    .is('user_id', null)
     .order('created_at', { ascending: false })
     .limit(100);
 

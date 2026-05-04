@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { createClient } from '@/lib/supabase/server';
+import { createServiceClient } from '@/lib/supabase/server';
 
 const upsertSchema = z.object({
   topicId:    z.string(),
@@ -8,23 +8,19 @@ const upsertSchema = z.object({
 });
 
 export async function GET() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  const supabase = await createServiceClient();
 
   const { data, error } = await supabase
     .from('topic_ratings')
     .select('topic_id, confidence, updated_at')
-    .eq('user_id', user.id);
+    .is('user_id', null);
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ ratings: data ?? [] });
 }
 
 export async function POST(req: NextRequest) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  const supabase = await createServiceClient();
 
   const body = await req.json();
   const parsed = upsertSchema.safeParse(body);
@@ -32,9 +28,15 @@ export async function POST(req: NextRequest) {
 
   const { topicId, confidence } = parsed.data;
 
+  await supabase
+    .from('topic_ratings')
+    .delete()
+    .is('user_id', null)
+    .eq('topic_id', topicId);
+
   const { error } = await supabase
     .from('topic_ratings')
-    .upsert({ user_id: user.id, topic_id: topicId, confidence, updated_at: new Date().toISOString() }, { onConflict: 'user_id,topic_id' });
+    .insert({ user_id: null, topic_id: topicId, confidence, updated_at: new Date().toISOString() });
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ ok: true });

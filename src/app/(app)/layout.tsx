@@ -1,16 +1,10 @@
-import { redirect } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
 import AppNav from '@/components/nav/AppNav';
 import { T } from '@/components/ui/primitives';
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect('/login');
-
   return (
     <div style={{ minHeight: '100vh', background: T.bg, color: T.text, display: 'flex', flexDirection: 'column' }}>
-      <AppNav userEmail={user.email ?? ''} />
+      <AppNav />
       <main className="fade" style={{ flex: 1 }}>{children}</main>
       <footer style={{ borderTop: `1px solid ${T.border}`, padding: '32px', marginTop: 80 }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

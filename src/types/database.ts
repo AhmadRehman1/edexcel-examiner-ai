@@ -6,7 +6,7 @@ export interface Database {
       submissions: {
         Row: {
           id: string;
-          user_id: string;
+          user_id: string | null;
           question_text: string;
           extract_text: string | null;
           student_answer: string;
@@ -47,7 +47,7 @@ export interface Database {
       weakness_tracker: {
         Row: {
           id: string;
-          user_id: string;
+          user_id: string | null;
           weakness_type: string;
           occurrences: number;
           severity: string | null;
@@ -63,7 +63,7 @@ export interface Database {
       topic_ratings: {
         Row: {
           id: string;
-          user_id: string;
+          user_id: string | null;
           topic_id: string;
           confidence: string;
           updated_at: string;
@@ -94,7 +94,7 @@ export interface Database {
     Views: Record<string, never>;
     Functions: {
       upsert_weakness: {
-        Args: { p_user_id: string; p_weakness_type: string; p_severity: string; p_example: string };
+        Args: { p_user_id: string | null; p_weakness_type: string; p_severity: string; p_example: string };
         Returns: void;
       };
     };

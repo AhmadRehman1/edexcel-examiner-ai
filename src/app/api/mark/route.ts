@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { groq, GROQ_MODEL } from '@/lib/groq/client';
 import { buildExaminerPrompt, buildUserMessage } from '@/lib/anthropic/examiner';
-import { createClient } from '@/lib/supabase/server';
+import { createServiceClient } from '@/lib/supabase/server';
 import { gradeFromPercentage } from '@/lib/marking/constants';
 import type { MarkingResult, MarkingRequest } from '@/lib/marking/types';
 
@@ -24,11 +24,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Invalid request', details: parsed.error.flatten() }, { status: 400 });
     }
 
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const supabase = await createServiceClient();
 
     const markReq = parsed.data as MarkingRequest;
     const systemPrompt = buildExaminerPrompt(markReq);
@@ -65,7 +61,7 @@ export async function POST(req: NextRequest) {
     const { data: submission, error: insertError } = await supabase
       .from('submissions')
       .insert({
-        user_id:          user.id,
+        user_id:          null,
         question_text:    markReq.question,
         extract_text:     markReq.extractText ?? null,
         student_answer:   markReq.studentAnswer,
@@ -107,7 +103,7 @@ export async function POST(req: NextRequest) {
     if (result.weaknesses?.length) {
       for (const w of result.weaknesses) {
         await supabase.rpc('upsert_weakness', {
-          p_user_id:      user.id,
+          p_user_id:      null,
           p_weakness_type: w.type,
           p_severity:     w.severity,
           p_example:      JSON.stringify({ sentence: w.sentence, fix: w.fix, severity: w.severity }),
