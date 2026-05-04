@@ -17,7 +17,7 @@ interface SessionQ {
   skipped?: boolean;
 }
 
-const TARIFF_MINS: Record<number, number> = { 4: 7, 5: 9, 8: 14, 10: 18, 12: 22, 15: 27, 25: 45 };
+const TARIFF_MINS: Record<number, number> = { 4: 4, 5: 5, 8: 8, 10: 10, 12: 12, 15: 15, 25: 30 };
 
 function toTheme(s: string): Theme {
   if (s.includes('Theme 4')) return 'Theme 4';
@@ -246,7 +246,7 @@ export default function PracticePage() {
 
         {/* Session info */}
         <div style={{ display: 'flex', gap: 16, marginBottom: 20, padding: '12px 16px', background: '#f8fafc', borderRadius: 8 }}>
-          <div style={{ fontSize: 12, color: '#64748b' }}>⏱ Each question is timed to exam pace (~1.8 min/mark)</div>
+          <div style={{ fontSize: 12, color: '#64748b' }}>⏱ 4m for 4-mark · 8m for 8-mark · 15m for 15-mark · 30m for 25-mark</div>
           <div style={{ fontSize: 12, color: '#64748b' }}>· Results saved to your history</div>
         </div>
 
