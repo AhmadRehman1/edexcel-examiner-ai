@@ -1,6 +1,6 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
-export const genAI = new GoogleGenerativeAI(process.env.GOOGLE_AI_API_KEY!);
+export const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY!);
 
 export const examinerModel = genAI.getGenerativeModel({
   model: 'gemini-2.0-flash',

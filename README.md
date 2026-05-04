@@ -16,12 +16,14 @@ npm install
 ```
 
 ### 3. Set environment variables
-Copy `.env.local.example` to `.env.local` and fill in:
+Copy `.env.example` to `.env.local` for local development only and fill in:
 ```
 NEXT_PUBLIC_SUPABASE_URL=      # From Supabase project settings
-NEXT_PUBLIC_SUPABASE_ANON_KEY= # From Supabase API settings
+NEXT_PUBLIC_SUPABASE_ANON_KEY= # From Supabase API settings (client-safe anon key)
 SUPABASE_SERVICE_ROLE_KEY=     # From Supabase API settings (secret)
 ANTHROPIC_API_KEY=             # From console.anthropic.com
+GOOGLE_API_KEY=                # Server-only Google API key
+GROQ_API_KEY=                  # Optional server-only Groq API key
 ```
 
 ### 4. Set up Supabase database
@@ -49,6 +51,7 @@ npm install -g vercel
 vercel deploy
 ```
 Add the same environment variables in the Vercel dashboard.
+Set `GOOGLE_API_KEY` in Vercel Environment Variables. Do not commit `.env` or `.env.local`.
 
 ---
 

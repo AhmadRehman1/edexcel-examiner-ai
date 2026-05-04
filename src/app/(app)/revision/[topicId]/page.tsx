@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { Pill } from '@/components/ui/primitives';
 import { TOPICS_BY_ID } from '@/lib/revision/content';
-import { DiagramRenderer } from '@/components/revision/EconDiagram<Pill tone="zinc">s';
+import { DiagramRenderer } from '@/components/revision/EconDiagrams';
 import type { DiagramId, ConfidenceRating } from '@/lib/revision/types';
 
 type Tab = 'notes' | 'diagrams' | 'eval' | 'astar' | 'traps';
@@ -302,11 +302,11 @@ export default function TopicPage({ params }: { params: Promise<{ topicId: strin
 
 // ─── Section helper ───────────────────────────────────────────────────────────
 function Section({
-  title, icon: Icon, color, children,
+  title, icon: Icon, tone, children,
 }: {
   title: string;
   icon: React.ComponentType<{ size?: number; className?: string }>;
-  color: 'amber' | 'blue' | 'emerald' | 'red' | 'zinc';
+  tone: 'amber' | 'blue' | 'emerald' | 'red' | 'zinc';
   children: React.ReactNode;
 }) {
   const colors = {
@@ -318,7 +318,7 @@ function Section({
   };
   return (
     <div className="border border-zinc-900 bg-zinc-950/30 p-5">
-      <div className={`flex items-center gap-2 mb-3 text-[10px] font-mono uppercase tracking-widest ${colors[color]}`}>
+      <div className={`flex items-center gap-2 mb-3 text-[10px] font-mono uppercase tracking-widest ${colors[tone]}`}>
         <Icon size={12}/> {title}
       </div>
       {children}

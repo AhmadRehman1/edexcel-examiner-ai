@@ -42,6 +42,7 @@ export interface Database {
         };
         Insert: Omit<Database['public']['Tables']['submissions']['Row'], 'id' | 'created_at'> & { id?: string; created_at?: string };
         Update: Partial<Database['public']['Tables']['submissions']['Insert']>;
+        Relationships: [];
       };
       weakness_tracker: {
         Row: {
@@ -57,6 +58,7 @@ export interface Database {
         };
         Insert: Omit<Database['public']['Tables']['weakness_tracker']['Row'], 'id' | 'first_detected' | 'last_detected'>;
         Update: Partial<Database['public']['Tables']['weakness_tracker']['Insert']>;
+        Relationships: [];
       };
       topic_ratings: {
         Row: {
@@ -68,6 +70,7 @@ export interface Database {
         };
         Insert: Omit<Database['public']['Tables']['topic_ratings']['Row'], 'id'>;
         Update: Partial<Database['public']['Tables']['topic_ratings']['Insert']>;
+        Relationships: [];
       };
       past_questions: {
         Row: {
@@ -85,13 +88,17 @@ export interface Database {
         };
         Insert: Omit<Database['public']['Tables']['past_questions']['Row'], 'id' | 'created_at'>;
         Update: Partial<Database['public']['Tables']['past_questions']['Insert']>;
+        Relationships: [];
       };
     };
+    Views: Record<string, never>;
     Functions: {
       upsert_weakness: {
         Args: { p_user_id: string; p_weakness_type: string; p_severity: string; p_example: string };
         Returns: void;
       };
     };
+    Enums: Record<string, never>;
+    CompositeTypes: Record<string, never>;
   };
 }
