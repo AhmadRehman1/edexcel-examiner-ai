@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { T, Pill, Eyebrow, Button, Selector } from '@/components/ui/primitives';
 import ResultsView from './ResultsView';
+import FileUploadZone, { type UploadedFile } from './FileUploadZone';
 import { MARK_TARIFFS, COMMAND_WORDS, THEMES } from '@/lib/marking/constants';
 import { PAST_QUESTIONS } from '@/lib/marking/questions';
 import type { MarkingResult, PaperType, MarkTariff, Theme } from '@/lib/marking/types';
@@ -34,6 +35,10 @@ export default function MarkPage({ seedId }: { seedId?: string }) {
   const [error, setError]   = useState<string | null>(null);
   const [loadedQ, setLoadedQ] = useState<string | null>(null);
 
+  // File upload state
+  const [pdfItem, setPdfItem]         = useState<UploadedFile | null>(null);
+  const [imageItems, setImageItems]   = useState<UploadedFile[]>([]);
+
   const update = <K extends keyof FormState>(k: K, v: FormState[K]) => setForm(p => ({ ...p, [k]: v }));
 
   useEffect(() => {
@@ -62,7 +67,16 @@ export default function MarkPage({ seedId }: { seedId?: string }) {
   const submit = async () => {
     setLoading(true); setError(null);
     try {
-      const res  = await fetch('/api/mark', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) });
+      const donePdf    = pdfItem?.status === 'done' ? pdfItem : null;
+      const doneImages = imageItems.filter(i => i.status === 'done');
+      const payload = {
+        ...form,
+        hasPdf:      !!donePdf,
+        imageCount:  doneImages.length,
+        pdfPath:     donePdf?.path ?? null,
+        imagePaths:  doneImages.map(i => i.path!),
+      };
+      const res  = await fetch('/api/mark', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? 'Marking failed');
       setResult(json);
@@ -70,7 +84,17 @@ export default function MarkPage({ seedId }: { seedId?: string }) {
     finally { setLoading(false); }
   };
 
-  if (result) return <ResultsView result={result.result} grade={result.grade} percentage={result.percentage} form={form} reset={() => setResult(null)} />;
+  if (result) return (
+    <ResultsView
+      result={result.result}
+      grade={result.grade}
+      percentage={result.percentage}
+      form={form}
+      reset={() => setResult(null)}
+      pdfItem={pdfItem?.status === 'done' ? pdfItem : undefined}
+      imageItems={imageItems.filter(i => i.status === 'done')}
+    />
+  );
 
   const words = form.studentAnswer.split(/\s+/).filter(Boolean).length;
   const targetWords = form.markTariff * 35;
@@ -149,6 +173,14 @@ export default function MarkPage({ seedId }: { seedId?: string }) {
             <div style={{ height: '100%', borderRadius: 2, background: words > targetWords * 1.3 ? T.red : T.sage, width: `${Math.min((words / targetWords) * 100, 100)}%`, transition: 'width 0.3s ease' }} />
           </div>
         </div>
+
+        {/* File uploads */}
+        <FileUploadZone
+          pdfItem={pdfItem}
+          imageItems={imageItems}
+          setPdfItem={setPdfItem}
+          setImageItems={setImageItems}
+        />
 
         {/* Submit footer */}
         <div style={{ padding: '16px 24px', background: T.surface, borderTop: `1px solid ${T.border}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

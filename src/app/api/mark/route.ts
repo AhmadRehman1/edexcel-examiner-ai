@@ -14,6 +14,10 @@ const schema = z.object({
   markTariff:    z.union([z.literal(4), z.literal(5), z.literal(8), z.literal(10), z.literal(12), z.literal(15), z.literal(25)]),
   theme:         z.enum(['Theme 1', 'Theme 2', 'Theme 3', 'Theme 4']).optional(),
   commandWord:   z.string().optional(),
+  hasPdf:        z.boolean().optional(),
+  imageCount:    z.number().int().min(0).optional(),
+  pdfPath:       z.string().optional().nullable(),
+  imagePaths:    z.array(z.string()).optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -28,7 +32,17 @@ export async function POST(req: NextRequest) {
     }
 
     const supabase = await createServiceClient();
-    const markReq = parsed.data as MarkingRequest;
+    const markReq: MarkingRequest = {
+      question:      parsed.data.question,
+      extractText:   parsed.data.extractText,
+      studentAnswer: parsed.data.studentAnswer,
+      paperType:     parsed.data.paperType,
+      markTariff:    parsed.data.markTariff,
+      theme:         parsed.data.theme,
+      commandWord:   parsed.data.commandWord,
+      hasPdf:        parsed.data.hasPdf ?? false,
+      imageCount:    parsed.data.imageCount ?? 0,
+    };
     const systemPrompt = buildExaminerPrompt(markReq);
     const userMessage = buildUserMessage(markReq);
 
@@ -92,6 +106,8 @@ export async function POST(req: NextRequest) {
         how_to_reach_next_level:    result.howToReachNextLevel,
         a_star_rewrite:             result.aStarRewrite,
         rewrite_explanation:        result.rewriteExplanation,
+        pdf_path:                   parsed.data.pdfPath ?? null,
+        image_paths:                parsed.data.imagePaths ?? [],
       })
       .select('id')
       .single();

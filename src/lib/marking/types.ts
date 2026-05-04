@@ -25,6 +25,9 @@ export interface MarkingRequest {
   markTariff: MarkTariff;
   theme?: Theme;
   commandWord?: string;
+  // Attached supporting materials
+  hasPdf?: boolean;
+  imageCount?: number;
 }
 
 export interface AOScore {
@@ -99,5 +102,7 @@ export interface Submission {
   how_to_reach_next_level: string;
   a_star_rewrite: string;
   rewrite_explanation: string;
+  pdf_path: string | null;
+  image_paths: string[];
   created_at: string;
 }

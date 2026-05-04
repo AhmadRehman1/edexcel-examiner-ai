@@ -235,11 +235,15 @@ Mark with absolute Edexcel rigour. Apply the PMT/official marking grids exactly.
 }
 
 export function buildUserMessage(req: MarkingRequest): string {
+  const materials: string[] = [];
+  if (req.hasPdf) materials.push('• A PDF document (essay plan or handwritten notes)');
+  if (req.imageCount) materials.push(`• ${req.imageCount} image${req.imageCount > 1 ? 's' : ''} (economic diagrams, graphs, or handwritten notes)`);
+
   return `QUESTION:
 ${req.question}
 ${req.extractText ? `\nEXTRACT / CASE STUDY CONTEXT:\n${req.extractText}\n` : ''}
 STUDENT ANSWER:
 ${req.studentAnswer}
-
+${materials.length ? `\nATTACHED STUDENT MATERIALS (note only — files are not viewable in this context):\n${materials.join('\n')}\nAcknowledge these materials in your feedback where relevant, e.g. note if a diagram was submitted for a question that requires one.\n` : ''}
 Mark this answer applying the official Edexcel marking grids exactly. Return JSON only — no markdown fences, no preamble.`;
 }

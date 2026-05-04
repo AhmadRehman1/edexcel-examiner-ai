@@ -1,12 +1,18 @@
 'use client';
 import React, { useState } from 'react';
-import { Copy } from 'lucide-react';
+import { Copy, FileText, Image } from 'lucide-react';
 import { T, Pill, Eyebrow, Button } from '@/components/ui/primitives';
 import { WEAKNESS_TYPES } from '@/lib/marking/constants';
 import type { MarkingResult, PaperType, MarkTariff, Theme } from '@/lib/marking/types';
+import type { UploadedFile } from './FileUploadZone';
 
 interface FormSnapshot { paperType: PaperType; markTariff: MarkTariff; theme: Theme; commandWord: string }
-interface Props { result: MarkingResult; grade: string; percentage: number; form: FormSnapshot; reset: () => void }
+interface Props {
+  result: MarkingResult; grade: string; percentage: number;
+  form: FormSnapshot; reset: () => void;
+  pdfItem?: UploadedFile;
+  imageItems?: UploadedFile[];
+}
 
 type Tab = 'overview' | 'breakdown' | 'thinking' | 'weaknesses' | 'rewrite' | 'plan';
 const TABS: { id: Tab; label: string }[] = [
@@ -18,7 +24,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'plan',       label: 'Next Steps'        },
 ];
 
-export default function ResultsView({ result, grade, percentage, form, reset }: Props) {
+export default function ResultsView({ result, grade, percentage, form, reset, pdfItem, imageItems = [] }: Props) {
   const [tab, setTab] = useState<Tab>('overview');
   const gradeColor = grade === 'A*' ? T.sage : grade === 'A' ? T.green : grade === 'B' ? T.amber : T.muted;
 
@@ -114,6 +120,29 @@ export default function ResultsView({ result, grade, percentage, form, reset }: 
           );
         })}
       </div>
+
+      {/* Supporting materials */}
+      {(pdfItem || imageItems.length > 0) && (
+        <div style={{ marginBottom: 24, padding: '14px 20px', border: `1px solid ${T.border}`, borderRadius: 8, background: T.surface, display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+          <Eyebrow style={{ flexShrink: 0 }}>Submitted materials</Eyebrow>
+          {pdfItem && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: T.textDim }}>
+              <FileText size={13} style={{ color: '#dc2626' }} />
+              <span style={{ maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{pdfItem.file.name}</span>
+            </div>
+          )}
+          {imageItems.map((img, i) => (
+            <div key={img.id} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <div style={{ width: 40, height: 40, borderRadius: 4, overflow: 'hidden', border: `1px solid ${T.border}`, flexShrink: 0 }}>
+                <img src={img.previewUrl} alt={`Attachment ${i + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              </div>
+            </div>
+          ))}
+          <span style={{ fontSize: 11, color: T.muted, marginLeft: 'auto' }}>
+            {[pdfItem ? '1 PDF' : null, imageItems.length ? `${imageItems.length} image${imageItems.length > 1 ? 's' : ''}` : null].filter(Boolean).join(' · ')} noted by examiner
+          </span>
+        </div>
+      )}
 
       {tab === 'overview'   && <OverviewTab   result={result} />}
       {tab === 'breakdown'  && <BreakdownTab  result={result} />}
