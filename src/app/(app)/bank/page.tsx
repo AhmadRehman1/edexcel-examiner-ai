@@ -68,11 +68,11 @@ export default function BankPage() {
             <div className="flex items-start gap-4">
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5 mb-2 flex-wrap">
-                  <Pill color="amber">{q.year}</Pill>
-                  <Pill color="zinc">{q.session}</Pill>
-                  <Pill color="zinc">{q.paper}</Pill>
-                  <Pill color="zinc">{q.tariff} marks</Pill>
-                  <Pill color="zinc">{q.commandWord}</Pill>
+                  <Pill tone="amber">{q.year}</Pill>
+                  <Pill tone="zinc">{q.session}</Pill>
+                  <Pill tone="zinc">{q.paper}</Pill>
+                  <Pill tone="zinc">{q.tariff} marks</Pill>
+                  <Pill tone="zinc">{q.commandWord}</Pill>
                   <span className="font-mono text-[10px]" style={{ color: '#646669' }}>{q.topic}</span>
                   {'★'.repeat(q.difficulty).split('').map((_, i) => (
                     <span key={i} style={{ color: '#e2b714', fontSize: 10 }}>★</span>
