@@ -40,8 +40,8 @@ export default function TrackerPage() {
       <div className="flex items-start justify-between">
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <Pill color="amber"><MapPin size={9}/> Topic Tracker</Pill>
-            <Pill color="zinc">{ALL_TOPICS.length} topics</Pill>
+            <Pill tone="amber"><MapPin size={9}/> Topic Tracker</Pill>
+            <Pill tone="zinc">{ALL_TOPICS.length} topics</Pill>
           </div>
           <h1 className="font-serif text-4xl">9EC0 Topic Tracker</h1>
           <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 mt-1">Rate every topic. See your gaps. Build your A* plan.</p>

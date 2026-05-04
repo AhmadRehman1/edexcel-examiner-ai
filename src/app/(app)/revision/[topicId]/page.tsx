@@ -137,7 +137,7 @@ export default function TopicPage({ params }: { params: Promise<{ topicId: strin
       {tab === 'notes' && (
         <div className="space-y-5">
           {/* Key Definitions */}
-          <Section title="Key Definitions" icon={BookMarked} color="amber">
+          <Section title="Key Definitions" icon={BookMarked} tone="amber">
             <div className="space-y-3">
               {topic.keyTerms.map((t, i) => (
                 <div key={i} className="border-l-2 border-amber-500/40 pl-4">
@@ -149,7 +149,7 @@ export default function TopicPage({ params }: { params: Promise<{ topicId: strin
           </Section>
 
           {/* Core Analysis Chain */}
-          <Section title="Core Analysis Chain" icon={Activity} color="blue">
+          <Section title="Core Analysis Chain" icon={Activity} tone="blue">
             <div className="font-mono text-sm text-zinc-200 leading-relaxed whitespace-pre-wrap bg-blue-500/5 border border-blue-500/20 p-4">
               {topic.coreChain}
             </div>
@@ -159,7 +159,7 @@ export default function TopicPage({ params }: { params: Promise<{ topicId: strin
           </Section>
 
           {/* Real-world examples */}
-          <Section title="Real-World Examples" icon={Globe} color="emerald">
+          <Section title="Real-World Examples" icon={Globe} tone="emerald">
             <ul className="space-y-2">
               {topic.realWorldExamples.map((e, i) => (
                 <li key={i} className="flex gap-3 text-sm text-zinc-300 leading-relaxed">
@@ -171,7 +171,7 @@ export default function TopicPage({ params }: { params: Promise<{ topicId: strin
           </Section>
 
           {/* How examiners ask this */}
-          <Section title="How Examiners Ask This" icon={Brain} color="zinc">
+          <Section title="How Examiners Ask This" icon={Brain} tone="zinc">
             <ul className="space-y-2">
               {topic.howExaminersAskThis.map((q, i) => (
                 <li key={i} className="text-sm text-zinc-400 italic font-serif leading-relaxed border-l-2 border-zinc-700 pl-3">
@@ -183,7 +183,7 @@ export default function TopicPage({ params }: { params: Promise<{ topicId: strin
 
           {/* Likely 25-marker angles */}
           {topic.likelyAngles.length > 0 && (
-            <Section title="Likely 25-Marker Questions" icon={Star} color="amber">
+            <Section title="Likely 25-Marker Questions" icon={Star} tone="amber">
               <ul className="space-y-2">
                 {topic.likelyAngles.map((a, i) => (
                   <li key={i} className="text-sm text-zinc-300 leading-relaxed border-l-2 border-amber-500/50 pl-3 italic font-serif">
@@ -231,7 +231,7 @@ export default function TopicPage({ params }: { params: Promise<{ topicId: strin
 
           {/* Synoptic links for Paper 3 */}
           {topic.synopticLinks.length > 0 && (
-            <Section title="Paper 3 Synoptic Links" icon={Brain} color="amber">
+            <Section title="Paper 3 Synoptic Links" icon={Brain} tone="amber">
               <ul className="space-y-2">
                 {topic.synopticLinks.map((l, i) => (
                   <li key={i} className="text-sm text-zinc-300 leading-relaxed flex gap-3">
@@ -257,7 +257,7 @@ export default function TopicPage({ params }: { params: Promise<{ topicId: strin
           </div>
 
           {/* Chains and synoptic */}
-          <Section title="Synoptic Integration (Paper 3)" icon={Brain} color="amber">
+          <Section title="Synoptic Integration (Paper 3)" icon={Brain} tone="amber">
             <ul className="space-y-3">
               {topic.synopticLinks.map((l, i) => (
                 <li key={i} className="flex gap-3 text-sm text-zinc-300 leading-relaxed">
@@ -273,7 +273,7 @@ export default function TopicPage({ params }: { params: Promise<{ topicId: strin
       {/* TAB: EXAM TRAPS */}
       {tab === 'traps' && (
         <div className="space-y-5">
-          <Section title="Exam Traps — What Students Get Wrong" icon={XCircle} color="red">
+          <Section title="Exam Traps — What Students Get Wrong" icon={XCircle} tone="red">
             <ul className="space-y-3">
               {topic.examTraps.map((t, i) => (
                 <li key={i} className="border border-red-900/30 bg-red-950/10 p-4 text-sm text-zinc-300 leading-relaxed flex gap-3">
@@ -284,7 +284,7 @@ export default function TopicPage({ params }: { params: Promise<{ topicId: strin
             </ul>
           </Section>
 
-          <Section title="Common Mistakes (AO1/AO2)" icon={XCircle} color="red">
+          <Section title="Common Mistakes (AO1/AO2)" icon={XCircle} tone="red">
             <ul className="space-y-2">
               {topic.commonMistakes.map((m, i) => (
                 <li key={i} className="flex gap-3 text-sm text-zinc-300 leading-relaxed">

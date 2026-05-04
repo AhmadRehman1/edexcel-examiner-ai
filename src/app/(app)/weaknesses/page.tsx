@@ -83,7 +83,7 @@ export default function WeaknessesPage() {
                 </div>
                 <div className="text-right">
                   <div className="font-mono text-2xl text-amber-400">{w.occurrences}×</div>
-                  <Pill color={sevColor}>{w.severity}</Pill>
+                  <Pill tone={sevColor}>{w.severity}</Pill>
                 </div>
               </div>
               {lastExample?.sentence && (

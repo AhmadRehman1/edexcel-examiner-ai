@@ -84,9 +84,9 @@ export default function RevisionPage() {
       {/* HERO */}
       <div>
         <div className="flex items-center gap-2 mb-4">
-          <Pill color="amber"><BookOpen size={9} /> Revision Engine</Pill>
-          <Pill color="zinc">87 Topics</Pill>
-          <Pill color="zinc">9EC0 Spec</Pill>
+          <Pill tone="amber"><BookOpen size={9} /> Revision Engine</Pill>
+          <Pill tone="zinc">87 Topics</Pill>
+          <Pill tone="zinc">9EC0 Spec</Pill>
         </div>
         <h1 className="font-serif text-5xl leading-tight mb-1">Your A* Revision System.</h1>
         <p className="text-zinc-500 text-sm font-mono">Rate your confidence → get a priority plan → revise what matters most.</p>
@@ -259,9 +259,9 @@ export default function RevisionPage() {
                       </Link>
                     </div>
                     <div className="flex gap-2 flex-wrap mb-2">
-                      <Pill color="zinc">{p.topic.theme}</Pill>
-                      <Pill color={p.estimatedROI === 'very high' ? 'red' : 'amber'}>ROI: {p.estimatedROI}</Pill>
-                      <Pill color="zinc">Freq {p.topic.examFrequency}/5</Pill>
+                      <Pill tone="zinc">{p.topic.theme}</Pill>
+                      <Pill tone={p.estimatedROI === 'very high' ? 'red' : 'amber'}>ROI: {p.estimatedROI}</Pill>
+                      <Pill tone="zinc">Freq {p.topic.examFrequency}/5</Pill>
                     </div>
                     <ul className="space-y-0.5">
                       {p.reasons.map((r, j) => (
@@ -361,7 +361,7 @@ function PriorityRow({ item, rank, confidence }: {
             {item.topic.id === 't3_monopsony' && <span className="text-[9px] font-mono text-red-500 animate-pulse">⚡ PREDICTED</span>}
           </div>
           <div className="flex items-center gap-2 mb-2">
-            <Pill color="zinc">{item.topic.theme}</Pill>
+            <Pill tone="zinc">{item.topic.theme}</Pill>
             <span className={`text-[10px] font-mono uppercase ${roiColor}`}>ROI: {item.estimatedROI}</span>
             <span className="text-[10px] font-mono text-zinc-600">Score: {item.priorityScore}/100</span>
           </div>

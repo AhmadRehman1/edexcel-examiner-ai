@@ -83,9 +83,9 @@ export default function SearchPage() {
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2 flex-wrap">
-                        <Pill color="zinc">{t.theme}</Pill>
-                        {t.papers.map(p => <Pill key={p} color="zinc">{p}</Pill>)}
-                        {t.examFrequency >= 4 && <Pill color="amber">High frequency</Pill>}
+                        <Pill tone="zinc">{t.theme}</Pill>
+                        {t.papers.map(p => <Pill key={p} tone="zinc">{p}</Pill>)}
+                        {t.examFrequency >= 4 && <Pill tone="amber">High frequency</Pill>}
                         {t.id === 't3_monopsony' && <span className="text-[9px] font-mono text-red-400 animate-pulse">⚡ PREDICTED 2025</span>}
                       </div>
                       <div className="font-serif text-lg group-hover:text-amber-400 transition-colors mb-2">{t.title}</div>
@@ -116,10 +116,10 @@ export default function SearchPage() {
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1">
                       <div className="flex items-center gap-1.5 mb-2 flex-wrap">
-                        <Pill color="amber">{q.year}</Pill>
-                        <Pill color="zinc">{q.paper}</Pill>
-                        <Pill color="zinc">{q.tariff} marks</Pill>
-                        <Pill color="zinc">{q.commandWord}</Pill>
+                        <Pill tone="amber">{q.year}</Pill>
+                        <Pill tone="zinc">{q.paper}</Pill>
+                        <Pill tone="zinc">{q.tariff} marks</Pill>
+                        <Pill tone="zinc">{q.commandWord}</Pill>
                         <span className="text-[10px] font-mono text-zinc-600">{q.topic}</span>
                         {q.tags.includes('predicted 2025') && (
                           <span className="text-[9px] font-mono text-red-400 animate-pulse">⚡ PREDICTED</span>
