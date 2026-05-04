@@ -135,7 +135,7 @@ export default function MockPage() {
   };
 
   const totalMarks = questions.reduce((s, q) => s + (q.q?.tariff ?? 0), 0);
-  const answeredCount = questions.filter(q => q.answer.trim().length >= 20).length;
+  const answeredCount = questions.filter(q => q.answer.trim().length >= 1).length;
   const completedPct = answeredCount / Math.max(questions.length, 1) * 100;
 
   /* ── SETUP ──────────────────────────────────────────────────────────────── */

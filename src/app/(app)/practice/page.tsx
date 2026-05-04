@@ -332,7 +332,7 @@ export default function PracticePage() {
             </button>
             <button
               onClick={submitAnswer}
-              disabled={answer.trim().length < 20}
+              disabled={answer.trim().length < 1}
               style={{ background: answer.trim().length >= 20 ? '#1e3a5f' : '#e2e8f0', color: answer.trim().length >= 20 ? '#fff' : '#9ca3af', border: 'none', borderRadius: 8, padding: '10px 24px', fontSize: 14, fontWeight: 600, cursor: answer.trim().length >= 20 ? 'pointer' : 'not-allowed', fontFamily: 'inherit', display: 'flex', alignItems: 'center', gap: 8 }}>
               Submit answer <ChevronRight size={15} />
             </button>

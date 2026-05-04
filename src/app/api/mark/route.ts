@@ -9,7 +9,7 @@ import type { MarkingResult, MarkingRequest } from '@/lib/marking/types';
 const schema = z.object({
   question:      z.string().min(10),
   extractText:   z.string().optional(),
-  studentAnswer: z.string().min(20),
+  studentAnswer: z.string().min(1),
   paperType:     z.enum(['Paper 1', 'Paper 2', 'Paper 3']),
   markTariff:    z.union([z.literal(4), z.literal(5), z.literal(8), z.literal(10), z.literal(12), z.literal(15), z.literal(25)]),
   theme:         z.enum(['Theme 1', 'Theme 2', 'Theme 3', 'Theme 4']).optional(),
