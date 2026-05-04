@@ -1,69 +1,120 @@
 'use client';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { LogoMark, T } from '@/components/ui/primitives';
+import { usePathname, useRouter } from 'next/navigation';
+import { LogoMark } from '@/components/ui/primitives';
+import { createClient } from '@/lib/supabase/client';
+import { LogOut } from 'lucide-react';
 
-const NAV = [
-  { href: '/',           label: 'Mark'     },
-  { href: '/search',     label: 'Search'   },
-  { href: '/revision',   label: 'Revision' },
-  { href: '/bank',       label: 'Bank'     },
-  { href: '/tracker',    label: 'Tracker'  },
-  { href: '/weaknesses', label: 'Gaps'     },
-  { href: '/history',    label: 'History'  },
+const PRIMARY_NAV = [
+  { href: '/dashboard', label: 'Dashboard' },
+  { href: '/',          label: 'New Essay'  },
+  { href: '/history',   label: 'My Essays'  },
+  { href: '/analytics', label: 'Analytics'  },
 ] as const;
 
-export default function AppNav() {
+const SECONDARY_NAV = [
+  { href: '/revision',   label: 'Revision' },
+  { href: '/bank',       label: 'Bank'     },
+  { href: '/search',     label: 'Search'   },
+  { href: '/tracker',    label: 'Tracker'  },
+] as const;
+
+export default function AppNav({ userEmail }: { userEmail: string }) {
   const pathname = usePathname();
+  const router = useRouter();
+
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href);
+
+  const handleLogout = async () => {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    router.push('/login');
+    router.refresh();
+  };
+
+  const linkStyle = (active: boolean, primary = true): React.CSSProperties => ({
+    fontSize: primary ? 13.5 : 12.5,
+    fontWeight: active ? 500 : 400,
+    color: active ? '#111827' : primary ? '#6b7280' : '#9ca3af',
+    borderBottom: active
+      ? `2px solid ${primary ? '#1e3a5f' : '#9ca3af'}`
+      : '2px solid transparent',
+    padding: primary ? '0 16px' : '0 10px',
+    height: 60,
+    display: 'flex',
+    alignItems: 'center',
+    textDecoration: 'none',
+    transition: 'color 0.12s',
+    whiteSpace: 'nowrap' as const,
+    fontFamily: "'Inter', sans-serif",
+  });
 
   return (
-    <header style={{ borderBottom: `1px solid ${T.border}`, background: T.bg, position: 'sticky', top: 0, zIndex: 40 }}>
-      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 32px', height: 60, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+    <header style={{
+      borderBottom: '1px solid #e5e7eb',
+      background: '#ffffff',
+      position: 'sticky', top: 0, zIndex: 40,
+    }}>
+      <div style={{
+        maxWidth: 1280, margin: '0 auto', padding: '0 32px',
+        height: 60, display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+      }}>
 
         {/* Logo */}
-        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' }}>
-          <LogoMark s={30} />
-          <span style={{ fontFamily: "'Fraunces', Georgia, serif", color: T.text, fontSize: 19, letterSpacing: '-0.012em', fontWeight: 500 }}>
-            Examiner
+        <Link href="/dashboard" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', flexShrink: 0 }}>
+          <LogoMark s={28} />
+          <span style={{
+            fontFamily: "'Inter', sans-serif", color: '#111827',
+            fontSize: 15, fontWeight: 600, letterSpacing: '-0.01em',
+          }}>
+            Economics Examiner
           </span>
-          <span style={{ width: 1, height: 14, background: T.border2, margin: '0 4px' }} />
-          <span style={{ fontSize: 11, color: T.muted, fontFamily: "'Inter', sans-serif" }}>Edexcel A-Level Economics</span>
         </Link>
 
         {/* Nav */}
-        <nav style={{ display: 'flex', gap: 4 }}>
-          {NAV.map(({ href, label }) => {
-            const active = href === '/' ? pathname === '/' : pathname.startsWith(href);
-            return (
-              <Link key={href} href={href}
-                style={{
-                  fontSize: 13.5, fontWeight: 500, fontFamily: "'Inter', sans-serif",
-                  color: active ? T.text : T.muted,
-                  borderBottom: active ? `1px solid ${T.sage}` : '1px solid transparent',
-                  paddingBottom: 4, paddingTop: 4, paddingLeft: 12, paddingRight: 12,
-                  textDecoration: 'none', transition: 'color 0.15s', display: 'block',
-                }}
-                onMouseEnter={e => { if (!active) (e.currentTarget as HTMLAnchorElement).style.color = T.textDim; }}
-                onMouseLeave={e => { if (!active) (e.currentTarget as HTMLAnchorElement).style.color = T.muted; }}
-              >
-                {label}
-              </Link>
-            );
-          })}
+        <nav style={{ display: 'flex', alignItems: 'center', overflowX: 'auto' }}>
+          {PRIMARY_NAV.map(({ href, label }) => (
+            <Link key={href} href={href} style={linkStyle(isActive(href), true)}>
+              {label}
+            </Link>
+          ))}
+
+          <div style={{ width: 1, height: 18, background: '#e5e7eb', margin: '0 6px', flexShrink: 0 }} />
+
+          {SECONDARY_NAV.map(({ href, label }) => (
+            <Link key={href} href={href} style={linkStyle(isActive(href), false)}>
+              {label}
+            </Link>
+          ))}
         </nav>
 
-        {/* User info */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: T.muted, fontFamily: "'Inter', sans-serif" }}>
-            <span style={{ width: 6, height: 6, borderRadius: '50%', background: T.sage, boxShadow: `0 0 6px ${T.sage}` }} />
-            Guest mode
-          </div>
-          <div
-            style={{ width: 28, height: 28, borderRadius: '50%', background: T.sageDeep, border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-            title="Guest mode"
+        {/* User */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0, marginLeft: 16 }}>
+          <span style={{ fontSize: 12, color: '#9ca3af', fontFamily: "'Inter', sans-serif", maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            {userEmail}
+          </span>
+          <button
+            onClick={handleLogout}
+            style={{
+              display: 'flex', alignItems: 'center', gap: 5,
+              fontSize: 12, color: '#6b7280',
+              background: 'none', border: '1px solid #e5e7eb',
+              padding: '5px 10px', borderRadius: 5,
+              cursor: 'pointer', fontFamily: "'Inter', sans-serif",
+              transition: 'border-color 0.12s, color 0.12s',
+            }}
+            onMouseEnter={e => {
+              (e.currentTarget as HTMLButtonElement).style.borderColor = '#d1d5db';
+              (e.currentTarget as HTMLButtonElement).style.color = '#374151';
+            }}
+            onMouseLeave={e => {
+              (e.currentTarget as HTMLButtonElement).style.borderColor = '#e5e7eb';
+              (e.currentTarget as HTMLButtonElement).style.color = '#6b7280';
+            }}
           >
-            <span style={{ fontSize: 11, color: '#11120f', fontWeight: 700 }}>G</span>
-          </div>
+            <LogOut size={11} /> Sign out
+          </button>
         </div>
       </div>
     </header>

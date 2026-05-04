@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { groq, GROQ_MODEL } from '@/lib/groq/client';
 import { buildExaminerPrompt, buildUserMessage } from '@/lib/anthropic/examiner';
-import { createServiceClient } from '@/lib/supabase/server';
+import { createServiceClient, getCurrentUser } from '@/lib/supabase/server';
 import { gradeFromPercentage } from '@/lib/marking/constants';
 import type { MarkingResult, MarkingRequest } from '@/lib/marking/types';
 
@@ -18,6 +18,9 @@ const schema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
+    const user = await getCurrentUser();
+    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
     const body = await req.json();
     const parsed = schema.safeParse(body);
     if (!parsed.success) {
@@ -25,7 +28,6 @@ export async function POST(req: NextRequest) {
     }
 
     const supabase = await createServiceClient();
-
     const markReq = parsed.data as MarkingRequest;
     const systemPrompt = buildExaminerPrompt(markReq);
     const userMessage = buildUserMessage(markReq);
@@ -41,8 +43,6 @@ export async function POST(req: NextRequest) {
       ],
     });
     const rawText = (response.choices[0]?.message?.content ?? '').trim();
-
-    // Strip markdown fences if present
     const cleaned = rawText.replace(/^```json\s*|\s*```$/g, '').trim();
 
     let result: MarkingResult;
@@ -57,11 +57,10 @@ export async function POST(req: NextRequest) {
     const pct = (result.totalMark / markReq.markTariff) * 100;
     const grade = gradeFromPercentage(pct);
 
-    // Persist submission
     const { data: submission, error: insertError } = await supabase
       .from('submissions')
       .insert({
-        user_id:          null,
+        user_id:          user.id,
         question_text:    markReq.question,
         extract_text:     markReq.extractText ?? null,
         student_answer:   markReq.studentAnswer,
@@ -86,27 +85,26 @@ export async function POST(req: NextRequest) {
         ao4_score:        result.ao.ao4?.score ?? null,
         ao4_max:          result.ao.ao4?.max ?? null,
         ao4_feedback:     result.ao.ao4?.feedback ?? null,
-        strengths:              result.strengths,
-        weaknesses:             result.weaknesses,
-        examiner_thinking:      result.examinerThinking,
+        strengths:                  result.strengths,
+        weaknesses:                 result.weaknesses,
+        examiner_thinking:          result.examinerThinking,
         level_boundary_explanation: result.levelBoundary,
         how_to_reach_next_level:    result.howToReachNextLevel,
-        a_star_rewrite:         result.aStarRewrite,
-        rewrite_explanation:    result.rewriteExplanation,
+        a_star_rewrite:             result.aStarRewrite,
+        rewrite_explanation:        result.rewriteExplanation,
       })
       .select('id')
       .single();
 
     if (insertError) console.error('Supabase insert error:', insertError);
 
-    // Upsert weakness tracker
     if (result.weaknesses?.length) {
       for (const w of result.weaknesses) {
         await supabase.rpc('upsert_weakness', {
-          p_user_id:      null,
+          p_user_id:       user.id,
           p_weakness_type: w.type,
-          p_severity:     w.severity,
-          p_example:      JSON.stringify({ sentence: w.sentence, fix: w.fix, severity: w.severity }),
+          p_severity:      w.severity,
+          p_example:       JSON.stringify({ sentence: w.sentence, fix: w.fix, severity: w.severity }),
         }).then(({ error }) => {
           if (error) console.error('weakness upsert error:', error);
         });

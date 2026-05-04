@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createServiceClient } from '@/lib/supabase/server';
+import { createServiceClient, getCurrentUser } from '@/lib/supabase/server';
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const user = await getCurrentUser();
+  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
   const { id } = await params;
   const supabase = await createServiceClient();
 
@@ -9,7 +12,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
     .from('submissions')
     .select('*')
     .eq('id', id)
-    .is('user_id', null)
+    .eq('user_id', user.id)
     .single();
 
   if (error || !data) return NextResponse.json({ error: 'Not found' }, { status: 404 });

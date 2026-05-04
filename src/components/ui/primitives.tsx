@@ -1,39 +1,53 @@
 'use client';
 import React from 'react';
 
-/* ── Design tokens (must match globals.css) ─────────────────────────────── */
+/* ── Design tokens — light SaaS ─────────────────────────────────────────── */
 export const T = {
-  bg:       '#11120f', surface:  '#181915', surface2: '#1f211c',
-  border:   '#262822', border2:  '#34372f', border3:  '#454841',
-  text:     '#ebe9df', textDim:  '#a8a99c', muted:    '#6e6f63', faint: '#3c3e36',
-  sage:     '#a8c89c', sageDeep: '#7ba56d',
-  cream:    '#e8d9b0', red:      '#cc7a76', redInk:   '#c2625e',
-  green:    '#9bbf86', amber:    '#d6b87a',
+  bg:       '#ffffff',
+  surface:  '#f9fafb',
+  surface2: '#f3f4f6',
+  border:   '#e5e7eb',
+  border2:  '#d1d5db',
+  border3:  '#9ca3af',
+  text:     '#111827',
+  textDim:  '#374151',
+  muted:    '#6b7280',
+  faint:    '#e5e7eb',
+  navy:     '#1e3a5f',
+  navyMid:  '#2563eb',
+  sage:     '#059669',
+  sageDeep: '#047857',
+  cream:    '#92400e',
+  red:      '#dc2626',
+  redInk:   '#b91c1c',
+  green:    '#16a34a',
+  amber:    '#d97706',
 } as const;
 
 /* ── LogoMark ───────────────────────────────────────────────────────────── */
 export function LogoMark({ s = 30 }: { s?: number }) {
   return (
     <svg width={s} height={s} viewBox="0 0 32 32" fill="none">
-      <rect x="0.5" y="0.5" width="31" height="31" rx="6" fill={T.surface2} stroke={T.border2}/>
+      <rect width="32" height="32" rx="7" fill="#1e3a5f"/>
       <text x="16" y="23" textAnchor="middle"
-            fontFamily="Fraunces, Georgia, serif" fontStyle="italic" fontSize="20" fontWeight="500" fill={T.text}>
+            fontFamily="Fraunces, Georgia, serif" fontStyle="italic" fontSize="20" fontWeight="500" fill="#ffffff">
         E
       </text>
-      <path d="M8 26 Q 16 28 24 25" stroke={T.redInk} strokeWidth="1.5" fill="none" strokeLinecap="round"/>
+      <path d="M8 27 Q 16 29 24 26" stroke="#6ee7b7" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
     </svg>
   );
 }
 
 /* ── Pill ───────────────────────────────────────────────────────────────── */
 const pillTones = {
-  sage:  { c: T.sage,  bg: 'rgba(168,200,156,0.08)', b: 'rgba(168,200,156,0.22)' },
-  cream: { c: T.cream, bg: 'rgba(232,217,176,0.06)', b: 'rgba(232,217,176,0.20)' },
-  red:   { c: T.red,   bg: 'rgba(204,122,118,0.08)', b: 'rgba(204,122,118,0.22)' },
-  green: { c: T.green, bg: 'rgba(155,191,134,0.08)', b: 'rgba(155,191,134,0.22)' },
-  amber: { c: T.amber, bg: 'rgba(214,184,122,0.08)', b: 'rgba(214,184,122,0.22)' },
-  zinc:  { c: T.textDim, bg: 'rgba(255,255,255,0.02)', b: T.border2 },
-  ghost: { c: T.muted, bg: 'transparent', b: T.border },
+  sage:  { c: '#065f46', bg: '#ecfdf5', b: '#a7f3d0' },
+  cream: { c: '#92400e', bg: '#fffbeb', b: '#fde68a' },
+  red:   { c: '#991b1b', bg: '#fef2f2', b: '#fecaca' },
+  green: { c: '#14532d', bg: '#f0fdf4', b: '#bbf7d0' },
+  amber: { c: '#78350f', bg: '#fffbeb', b: '#fed7aa' },
+  zinc:  { c: '#374151', bg: '#f9fafb', b: '#e5e7eb' },
+  ghost: { c: '#6b7280', bg: 'transparent', b: '#d1d5db' },
+  navy:  { c: '#1e3a5f', bg: '#eff6ff', b: '#bfdbfe' },
 } as const;
 
 export function Pill({
@@ -42,23 +56,23 @@ export function Pill({
   const t = pillTones[tone] ?? pillTones.zinc;
   return (
     <span style={{
-      display: 'inline-flex', alignItems: 'center', gap: 5,
-      padding: '3px 10px', fontSize: 10.5, fontWeight: 500,
+      display: 'inline-flex', alignItems: 'center', gap: 4,
+      padding: '2px 8px', fontSize: 11, fontWeight: 500,
       color: t.c, background: t.bg, border: `1px solid ${t.b}`, borderRadius: 4,
-      letterSpacing: '0.02em', fontFamily: "'Inter', sans-serif", ...style,
+      letterSpacing: '0.01em', fontFamily: "'Inter', sans-serif", ...style,
     }}>{children}</span>
   );
 }
 
 /* ── Eyebrow ────────────────────────────────────────────────────────────── */
 export function Eyebrow({
-  children, tone = 'sage', style = {},
-}: { children: React.ReactNode; tone?: 'sage' | 'muted'; style?: React.CSSProperties }) {
+  children, tone = 'muted', style = {},
+}: { children: React.ReactNode; tone?: 'navy' | 'muted'; style?: React.CSSProperties }) {
   return (
     <div style={{
-      fontSize: 10.5, fontFamily: "'JetBrains Mono', monospace",
-      color: tone === 'sage' ? T.sage : T.muted,
-      letterSpacing: '0.16em', textTransform: 'uppercase', fontWeight: 500, ...style,
+      fontSize: 10.5, fontFamily: "'Inter', sans-serif",
+      color: tone === 'navy' ? T.navy : T.muted,
+      letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 600, ...style,
     }}>{children}</div>
   );
 }
@@ -66,18 +80,26 @@ export function Eyebrow({
 /* ── Button ─────────────────────────────────────────────────────────────── */
 const btnVariants = {
   primary: (disabled: boolean) => ({
-    background: disabled ? T.surface2 : T.sage, color: disabled ? T.muted : '#11120f',
-    border: 'none', boxShadow: disabled ? 'none' : '0 6px 18px -10px rgba(168,200,156,0.5)',
-    hoverBg: disabled ? T.surface2 : T.sageDeep,
+    background: disabled ? T.surface2 : T.navy,
+    color: disabled ? T.border3 : '#ffffff',
+    border: 'none',
+    boxShadow: 'none',
+    hoverBg: disabled ? T.surface2 : '#1a3253',
   }),
   ghost: (_: boolean) => ({
-    background: 'transparent', color: T.text, border: `1px solid ${T.border2}`,
-    hoverBg: T.surface2,
+    background: 'transparent',
+    color: T.textDim,
+    border: `1px solid ${T.border2}`,
+    hoverBg: T.surface,
   }),
   minimal: (_: boolean) => ({
-    background: 'transparent', color: T.text,
-    border: 'none', borderBottom: `1px solid ${T.border2}`, borderRadius: '0',
-    padding: '6px 0', hoverBg: 'transparent',
+    background: 'transparent',
+    color: T.textDim,
+    border: 'none',
+    borderBottom: `1px solid ${T.border2}`,
+    borderRadius: '0' as const,
+    padding: '6px 0',
+    hoverBg: 'transparent',
   }),
 } as const;
 
@@ -94,9 +116,9 @@ export function Button({
   return (
     <button type={type} onClick={onClick} disabled={disabled} className={className}
       style={{
-        padding: '11px 22px', fontSize: 13, fontWeight: 600, borderRadius: 4,
+        padding: '10px 20px', fontSize: 13.5, fontWeight: 500, borderRadius: 6,
         cursor: disabled ? 'not-allowed' : 'pointer',
-        fontFamily: "'Inter', sans-serif", transition: 'all 0.15s',
+        fontFamily: "'Inter', sans-serif", transition: 'background 0.15s',
         ...css, ...style,
       }}
       onMouseEnter={e => { if (!disabled) (e.currentTarget as HTMLButtonElement).style.background = hoverBg; }}
@@ -114,16 +136,16 @@ export function Selector({
 }) {
   return (
     <div style={{ flex: 1 }}>
-      <Eyebrow tone="muted" style={{ fontSize: 9.5, marginBottom: 6 }}>{label}</Eyebrow>
+      <Eyebrow style={{ fontSize: 10, marginBottom: 6 }}>{label}</Eyebrow>
       <select value={value} onChange={e => onChange(e.target.value)} style={{
         width: '100%', background: T.bg, border: `1px solid ${T.border2}`, color: T.text,
-        fontFamily: "'Inter', sans-serif", fontSize: 13, padding: '9px 12px', outline: 'none',
-        cursor: 'pointer', borderRadius: 4, appearance: 'none',
-        backgroundImage: `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M3 5l3 3 3-3' stroke='%236e6f63' stroke-width='1.2' fill='none' stroke-linecap='round'/></svg>")`,
+        fontFamily: "'Inter', sans-serif", fontSize: 13.5, padding: '9px 12px', outline: 'none',
+        cursor: 'pointer', borderRadius: 6, appearance: 'none',
+        backgroundImage: `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M3 5l3 3 3-3' stroke='%239ca3af' stroke-width='1.2' fill='none' stroke-linecap='round'/></svg>")`,
         backgroundRepeat: 'no-repeat', backgroundPosition: 'right 10px center', paddingRight: 28,
       }}>
         {options.map(opt => (
-          <option key={opt} value={opt} style={{ background: T.surface }}>
+          <option key={opt} value={opt} style={{ background: T.bg }}>
             {renderOption ? renderOption(opt) : opt}
           </option>
         ))}
@@ -132,7 +154,7 @@ export function Selector({
   );
 }
 
-/* ── Label (field heading) ──────────────────────────────────────────────── */
+/* ── Label ──────────────────────────────────────────────────────────────── */
 export function Label({
   icon: Icon, children,
 }: { icon?: React.ComponentType<{ size?: number }>; children: React.ReactNode }) {

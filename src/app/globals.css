@@ -4,28 +4,26 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Design tokens (Direction C — Charcoal + Sage) ────────────────────────── */
+/* ── Design tokens — light SaaS ────────────────────────────────────────────── */
 :root {
-  --bg:        #11120f;
-  --surface:   #181915;
-  --surface2:  #1f211c;
-  --surface3:  #252722;
-  --border:    #262822;
-  --border2:   #34372f;
-  --border3:   #454841;
-  --text:      #ebe9df;
-  --text-dim:  #a8a99c;
-  --muted:     #6e6f63;
-  --faint:     #3c3e36;
-  --ghost:     #23241f;
-  --sage:      #a8c89c;
-  --sage-deep: #7ba56d;
-  --sage-dark: #5a8050;
-  --cream:     #e8d9b0;
-  --red:       #cc7a76;
-  --red-ink:   #c2625e;
-  --green:     #9bbf86;
-  --amber:     #d6b87a;
+  --bg:        #ffffff;
+  --surface:   #f9fafb;
+  --surface2:  #f3f4f6;
+  --border:    #e5e7eb;
+  --border2:   #d1d5db;
+  --border3:   #9ca3af;
+  --text:      #111827;
+  --text-dim:  #374151;
+  --muted:     #6b7280;
+  --faint:     #e5e7eb;
+  --navy:      #1e3a5f;
+  --navy-mid:  #2563eb;
+  --sage:      #059669;
+  --sage-deep: #047857;
+  --red:       #dc2626;
+  --red-ink:   #b91c1c;
+  --green:     #16a34a;
+  --amber:     #d97706;
 }
 
 /* ── Base ─────────────────────────────────────────────────────────────────── */
@@ -41,24 +39,24 @@ html, body {
 .font-serif { font-family: 'Fraunces', Georgia, serif; }
 .font-mono  { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
-::selection { background: rgba(168,200,156,0.3); color: var(--text); }
+::selection { background: rgba(30,58,95,0.12); color: var(--text); }
 
 /* ── Scrollbar ────────────────────────────────────────────────────────────── */
-::-webkit-scrollbar       { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 5px; border: 2px solid var(--bg); }
+::-webkit-scrollbar       { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; border: 2px solid var(--surface); }
 ::-webkit-scrollbar-thumb:hover { background: var(--border3); }
 
 /* ── Inputs ───────────────────────────────────────────────────────────────── */
 button       { font-family: inherit; }
 input, select, textarea { font-family: inherit; }
-textarea::placeholder, input::placeholder { color: var(--faint); }
-textarea:focus, input:focus, select:focus { border-color: rgba(168,200,156,0.4) !important; outline: none; }
+textarea::placeholder, input::placeholder { color: var(--border3); }
+textarea:focus, input:focus, select:focus { border-color: #2563eb !important; outline: none; box-shadow: 0 0 0 3px rgba(37,99,235,0.08); }
 
 /* ── Animations ───────────────────────────────────────────────────────────── */
-@keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-.fade { animation: fadeUp 0.35s ease; }
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+@keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+.fade { animation: fadeUp 0.25s ease; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
 .animate-pulse { animation: pulse 2s ease-in-out infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .animate-spin  { animation: spin 0.6s linear infinite; }
