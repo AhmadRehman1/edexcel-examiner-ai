@@ -1,11 +1,7 @@
 'use client';
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import {
-  BookOpen, Target, Flame, TrendingUp, AlertTriangle,
-  CheckCircle2, Circle, ChevronRight, Filter, Zap,
-} from 'lucide-react';
-import { Pill, Button } from '@/components/ui/primitives';
+import { BookOpen, Flame, Target, Zap, ChevronRight, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { ALL_TOPICS, TOPICS_BY_THEME } from '@/lib/revision/content';
 import { computePriorityList, aStarBlockers } from '@/lib/revision/priority';
 import type { TopicRevision } from '@/lib/revision/types';
@@ -13,20 +9,27 @@ import type { ConfidenceRating, UserTopicState } from '@/lib/revision/types';
 
 type Tab = 'all' | 'priority' | 'gap' | 'astar';
 
-const CONFIDENCE_CONFIG: Record<ConfidenceRating, { label: string; color: string; dot: string }> = {
-  unrated: { label: 'Unrated', color: 'text-zinc-500', dot: 'bg-zinc-700' },
-  red:     { label: "Don't know", color: 'text-red-400', dot: 'bg-red-500' },
-  amber:   { label: 'Partial', color: 'text-amber-400', dot: 'bg-amber-500' },
-  green:   { label: 'Exam ready', color: 'text-emerald-400', dot: 'bg-emerald-500' },
+const CONF: Record<ConfidenceRating, { label: string; color: string; bg: string; border: string; dot: string }> = {
+  unrated: { label: 'Not rated',   color: '#94a3b8', bg: '#f8fafc', border: '#e2e8f0', dot: '#cbd5e1' },
+  red:     { label: "Don't know",  color: '#ef4444', bg: '#fef2f2', border: '#fecaca', dot: '#ef4444' },
+  amber:   { label: 'Needs work',  color: '#f59e0b', bg: '#fffbeb', border: '#fde68a', dot: '#f59e0b' },
+  green:   { label: 'Exam ready',  color: '#10b981', bg: '#f0fdf4', border: '#a7f3d0', dot: '#10b981' },
+};
+
+const THEMES_LIST = ['Theme 1', 'Theme 2', 'Theme 3', 'Theme 4'] as const;
+const THEME_LABELS: Record<string, string> = {
+  'Theme 1': 'Introduction to Markets',
+  'Theme 2': 'The UK Economy',
+  'Theme 3': 'Business Behaviour',
+  'Theme 4': 'Global Economy',
 };
 
 export default function RevisionPage() {
   const [activeTab, setActiveTab] = useState<Tab>('all');
-  const [ratings, setRatings] = useState<Record<string, ConfidenceRating>>({});
-  const [filter, setFilter] = useState<'all' | 'Theme 1' | 'Theme 2' | 'Theme 3' | 'Theme 4'>('all');
-  const [saving, setSaving] = useState<string | null>(null);
+  const [ratings, setRatings]     = useState<Record<string, ConfidenceRating>>({});
+  const [filter, setFilter]       = useState<'all' | typeof THEMES_LIST[number]>('all');
+  const [saving, setSaving]       = useState<string | null>(null);
 
-  // Load ratings from API
   useEffect(() => {
     fetch('/api/tracker')
       .then(r => r.json())
@@ -41,138 +44,127 @@ export default function RevisionPage() {
   const setRating = async (topicId: string, confidence: ConfidenceRating) => {
     setSaving(topicId);
     setRatings(prev => ({ ...prev, [topicId]: confidence }));
-    try {
-      await fetch('/api/tracker', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ topicId, confidence }),
-      });
-    } finally {
-      setSaving(null);
-    }
+    await fetch('/api/tracker', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ topicId, confidence }),
+    }).finally(() => setSaving(null));
   };
 
-  // Build user states for priority engine
-  const userStates = useMemo((): Record<string, UserTopicState> => {
-    return Object.fromEntries(
-      ALL_TOPICS.map(t => [t.id, {
-        topicId: t.id,
-        confidence: ratings[t.id] ?? 'unrated',
-        masteryLevel: 'weak',
-        weaknessCount: 0,
-      }])
-    );
-  }, [ratings]);
+  const userStates = useMemo((): Record<string, UserTopicState> =>
+    Object.fromEntries(ALL_TOPICS.map(t => [t.id, {
+      topicId: t.id, confidence: ratings[t.id] ?? 'unrated', masteryLevel: 'weak' as const, weaknessCount: 0,
+    }])), [ratings]);
 
   const priorityList = useMemo(() => computePriorityList(ALL_TOPICS, userStates), [userStates]);
-  const blockers = useMemo(() => aStarBlockers(priorityList, userStates), [priorityList, userStates]);
+  const blockers     = useMemo(() => aStarBlockers(priorityList, userStates), [priorityList, userStates]);
 
-  // Stats
-  const green  = ALL_TOPICS.filter(t => ratings[t.id] === 'green').length;
-  const amber  = ALL_TOPICS.filter(t => ratings[t.id] === 'amber').length;
-  const red    = ALL_TOPICS.filter(t => ratings[t.id] === 'red').length;
-  const unrated = ALL_TOPICS.length - green - amber - red;
-
-  // Filtered topics for "all" tab
-  const displayTopics = useMemo(() => {
-    const base = filter === 'all' ? ALL_TOPICS : (TOPICS_BY_THEME[filter as keyof typeof TOPICS_BY_THEME] ?? ALL_TOPICS);
-    return base;
-  }, [filter]);
+  const green   = ALL_TOPICS.filter(t => ratings[t.id] === 'green').length;
+  const amber   = ALL_TOPICS.filter(t => ratings[t.id] === 'amber').length;
+  const red     = ALL_TOPICS.filter(t => ratings[t.id] === 'red').length;
+  const readyPct = Math.round((green / ALL_TOPICS.length) * 100);
 
   return (
-    <div className="space-y-8">
-      {/* HERO */}
-      <div>
-        <div className="flex items-center gap-2 mb-4">
-          <Pill tone="amber"><BookOpen size={9} /> Revision Engine</Pill>
-          <Pill tone="zinc">87 Topics</Pill>
-          <Pill tone="zinc">9EC0 Spec</Pill>
-        </div>
-        <h1 className="font-serif text-5xl leading-tight mb-1">Your A* Revision System.</h1>
-        <p className="text-zinc-500 text-sm font-mono">Rate your confidence → get a priority plan → revise what matters most.</p>
+    <div>
+      {/* ── Header ───────────────────────────────────────────────────── */}
+      <div style={{ marginBottom: 28 }}>
+        <h1 style={{ fontSize: 26, fontWeight: 700, color: '#111827', letterSpacing: '-0.02em', marginBottom: 4 }}>Revision</h1>
+        <p style={{ fontSize: 14, color: '#64748b' }}>87 topics across the full Edexcel 9EC0 specification. Rate your confidence to get a priority study plan.</p>
       </div>
 
-      {/* STATS BAR */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+      {/* ── Progress summary bar ─────────────────────────────────────── */}
+      <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, padding: '16px 20px', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 24 }}>
+        <div style={{ flex: 1 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+            <span style={{ fontSize: 12, fontWeight: 600, color: '#374151' }}>Spec coverage</span>
+            <span style={{ fontSize: 12, color: '#64748b' }}>{green} / {ALL_TOPICS.length} exam ready</span>
+          </div>
+          <div style={{ height: 8, background: '#f1f5f9', borderRadius: 4, display: 'flex', overflow: 'hidden' }}>
+            <div style={{ width: `${(green / ALL_TOPICS.length) * 100}%`, background: '#10b981', transition: 'width 0.4s ease' }} />
+            <div style={{ width: `${(amber / ALL_TOPICS.length) * 100}%`, background: '#f59e0b', transition: 'width 0.4s ease' }} />
+            <div style={{ width: `${(red   / ALL_TOPICS.length) * 100}%`, background: '#ef4444', transition: 'width 0.4s ease' }} />
+          </div>
+        </div>
         {[
-          { label: 'Total Topics', value: ALL_TOPICS.length, color: 'text-zinc-300' },
-          { label: 'Exam Ready', value: green,   color: 'text-emerald-400' },
-          { label: 'Partial',     value: amber,   color: 'text-amber-400' },
-          { label: "Don't Know",  value: red,     color: 'text-red-400' },
-          { label: 'Unrated',     value: unrated, color: 'text-zinc-500' },
+          { label: 'Exam ready', value: green,  color: '#10b981' },
+          { label: 'Needs work', value: amber,  color: '#f59e0b' },
+          { label: "Don't know",  value: red,   color: '#ef4444' },
+          { label: 'Not rated', value: ALL_TOPICS.length - green - amber - red, color: '#94a3b8' },
         ].map(s => (
-          <div key={s.label} className="border border-zinc-900 bg-zinc-950/40 p-4 text-center">
-            <div className={`font-serif text-3xl ${s.color}`}>{s.value}</div>
-            <div className="text-[10px] font-mono uppercase tracking-widest text-zinc-600 mt-1">{s.label}</div>
+          <div key={s.label} style={{ textAlign: 'center', flexShrink: 0 }}>
+            <div style={{ fontSize: 20, fontWeight: 700, color: s.color, fontFamily: "'Fraunces', Georgia, serif" }}>{s.value}</div>
+            <div style={{ fontSize: 10, color: '#94a3b8', fontWeight: 500 }}>{s.label}</div>
           </div>
         ))}
-      </div>
-
-      {/* PROGRESS BAR */}
-      <div className="border border-zinc-900 bg-zinc-950/30 p-4">
-        <div className="flex justify-between text-[10px] font-mono uppercase tracking-widest text-zinc-500 mb-2">
-          <span>Overall progress</span>
-          <span>{Math.round((green / ALL_TOPICS.length) * 100)}% exam ready</span>
-        </div>
-        <div className="h-2 bg-zinc-900 flex">
-          <div className="bg-emerald-500 h-full transition-all" style={{ width: `${(green / ALL_TOPICS.length) * 100}%` }} />
-          <div className="bg-amber-500 h-full transition-all" style={{ width: `${(amber / ALL_TOPICS.length) * 100}%` }} />
-          <div className="bg-red-500 h-full transition-all" style={{ width: `${(red / ALL_TOPICS.length) * 100}%` }} />
+        <div style={{ fontSize: 32, fontWeight: 700, color: readyPct >= 80 ? '#10b981' : readyPct >= 50 ? '#f59e0b' : '#94a3b8', fontFamily: "'Fraunces', Georgia, serif", flexShrink: 0 }}>
+          {readyPct}%
         </div>
       </div>
 
-      {/* TABS */}
-      <div className="flex flex-wrap border-b border-zinc-900 gap-0">
+      {/* ── Tabs ─────────────────────────────────────────────────────── */}
+      <div style={{ display: 'flex', gap: 4, marginBottom: 24 }}>
         {([
-          ['all',      'All Topics',        BookOpen],
-          ['priority', 'Priority Plan',     Flame],
-          ['gap',      'Gap Analysis',      Target],
-          ['astar',    'A* Blockers',       Zap],
+          ['all',      'All Topics',    BookOpen],
+          ['priority', 'Priority Plan', Flame],
+          ['gap',      'Gap Analysis',  Target],
+          ['astar',    'A* Blockers',   Zap],
         ] as const).map(([id, label, Icon]) => (
-          <button key={id} onClick={() => setActiveTab(id)}
-            className={`px-4 py-3 text-[11px] font-mono uppercase tracking-wider flex items-center gap-2 border-b transition-colors ${
-              activeTab === id ? 'text-amber-400 border-amber-500' : 'text-zinc-500 hover:text-zinc-200 border-transparent'
-            }`}
+          <button key={id} onClick={() => setActiveTab(id as Tab)}
+            style={{
+              display: 'flex', alignItems: 'center', gap: 6,
+              padding: '8px 16px', borderRadius: 8, cursor: 'pointer',
+              fontSize: 13, fontWeight: activeTab === id ? 600 : 400,
+              background: activeTab === id ? '#1e3a5f' : '#fff',
+              color: activeTab === id ? '#fff' : '#64748b',
+              border: activeTab !== id ? '1px solid #e2e8f0' : '1px solid transparent',
+              fontFamily: 'inherit', transition: 'all 0.15s',
+              boxShadow: activeTab === id ? '0 1px 4px rgba(30,58,95,0.25)' : 'none',
+            } as React.CSSProperties}
           >
-            <Icon size={11} /> {label}
+            <Icon size={13} /> {label}
           </button>
         ))}
       </div>
 
-      {/* TAB: ALL TOPICS */}
+      {/* ── TAB: ALL TOPICS ──────────────────────────────────────────── */}
       {activeTab === 'all' && (
-        <div className="space-y-6">
-          {/* Filter */}
-          <div className="flex flex-wrap gap-2">
-            {(['all', 'Theme 1', 'Theme 2', 'Theme 3', 'Theme 4'] as const).map(f => (
+        <div>
+          {/* Theme filter */}
+          <div style={{ display: 'flex', gap: 6, marginBottom: 24, flexWrap: 'wrap' }}>
+            {(['all', ...THEMES_LIST] as const).map(f => (
               <button key={f} onClick={() => setFilter(f)}
-                className={`px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider transition-colors border ${
-                  filter === f ? 'border-amber-500 text-amber-400 bg-amber-500/5' : 'border-zinc-800 text-zinc-500 hover:text-zinc-300'
-                }`}
+                style={{
+                  padding: '6px 14px', borderRadius: 20, border: '1px solid',
+                  fontSize: 12.5, fontWeight: filter === f ? 600 : 400,
+                  background: filter === f ? '#eff6ff' : '#fff',
+                  color: filter === f ? '#1e3a5f' : '#64748b',
+                  borderColor: filter === f ? '#bfdbfe' : '#e2e8f0',
+                  cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.12s',
+                }}
               >
-                {f}
+                {f === 'all' ? 'All Themes' : f}
               </button>
             ))}
           </div>
 
-          {/* Topic cards grouped by theme */}
-          {(filter === 'all' ? (['Theme 1','Theme 2','Theme 3','Theme 4'] as const) : [filter as 'Theme 1'|'Theme 2'|'Theme 3'|'Theme 4']).map(theme => {
+          {/* Topic card grid — grouped by theme */}
+          {(filter === 'all' ? THEMES_LIST : [filter as typeof THEMES_LIST[number]]).map(theme => {
             const topics = TOPICS_BY_THEME[theme];
             return (
-              <div key={theme}>
-                <div className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 mb-3 flex items-center gap-2">
-                  <span className="w-px h-3 bg-amber-500 inline-block"/>
-                  {theme}
+              <div key={theme} style={{ marginBottom: 32 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                  <div style={{ width: 3, height: 18, background: '#1e3a5f', borderRadius: 2 }} />
+                  <div>
+                    <span style={{ fontSize: 14, fontWeight: 700, color: '#111827' }}>{theme}</span>
+                    <span style={{ fontSize: 12, color: '#94a3b8', marginLeft: 8 }}>{THEME_LABELS[theme]}</span>
+                  </div>
+                  <span style={{ fontSize: 11, color: '#94a3b8', marginLeft: 'auto', background: '#f1f5f9', borderRadius: 20, padding: '2px 8px' }}>
+                    {topics.filter(t => ratings[t.id] === 'green').length}/{topics.length} ready
+                  </span>
                 </div>
-                <div className="space-y-1">
+
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 12 }}>
                   {topics.map(t => (
-                    <TopicRow
-                      key={t.id}
-                      topic={t}
-                      confidence={ratings[t.id] ?? 'unrated'}
-                      saving={saving === t.id}
-                      onRate={c => setRating(t.id, c)}
-                    />
+                    <TopicCard key={t.id} topic={t} confidence={ratings[t.id] ?? 'unrated'} saving={saving === t.id} onRate={c => setRating(t.id, c)} />
                   ))}
                 </div>
               </div>
@@ -181,104 +173,97 @@ export default function RevisionPage() {
         </div>
       )}
 
-      {/* TAB: PRIORITY PLAN */}
+      {/* ── TAB: PRIORITY PLAN ───────────────────────────────────────── */}
       {activeTab === 'priority' && (
-        <div className="space-y-4">
-          <div className="border-l-2 border-amber-500 bg-amber-500/5 px-6 py-4">
-            <div className="flex items-center gap-2 mb-1">
-              <Flame size={14} className="text-amber-400"/>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400">Your Highest-ROI Revision Plan</span>
+        <div>
+          <div style={{ background: '#fff8f0', border: '1px solid #fed7aa', borderRadius: 10, padding: '14px 18px', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
+            <Flame size={16} style={{ color: '#f59e0b', flexShrink: 0 }} />
+            <div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: '#92400e' }}>Your highest-ROI revision plan</div>
+              <div style={{ fontSize: 12, color: '#b45309' }}>Ranked by confidence rating × exam frequency × Paper 3 importance × recurring mistakes.</div>
             </div>
-            <p className="text-xs text-zinc-400">Ranked by: your confidence rating + exam frequency + Paper 3 importance + recurring mistakes.</p>
           </div>
-          {priorityList.slice(0, 20).map((p, i) => (
-            <PriorityRow key={p.topic.id} item={p} rank={i + 1} confidence={ratings[p.topic.id] ?? 'unrated'} />
-          ))}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {priorityList.slice(0, 20).map((p, i) => (
+              <PriorityRow key={p.topic.id} item={p} rank={i + 1} confidence={ratings[p.topic.id] ?? 'unrated'} />
+            ))}
+          </div>
         </div>
       )}
 
-      {/* TAB: GAP ANALYSIS */}
+      {/* ── TAB: GAP ANALYSIS ────────────────────────────────────────── */}
       {activeTab === 'gap' && (
-        <div className="space-y-6">
+        <div>
           {(['red', 'amber', 'unrated'] as const).map(conf => {
             const topics = ALL_TOPICS.filter(t => (ratings[t.id] ?? 'unrated') === conf);
             if (!topics.length) return null;
-            const cfg = CONFIDENCE_CONFIG[conf];
+            const cfg = CONF[conf];
             return (
-              <div key={conf}>
-                <div className="flex items-center gap-3 mb-3">
-                  <div className={`w-3 h-3 rounded-full ${cfg.dot}`}/>
-                  <span className={`text-[10px] font-mono uppercase tracking-widest ${cfg.color}`}>
-                    {cfg.label} — {topics.length} topics
-                  </span>
+              <div key={conf} style={{ marginBottom: 28 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
+                  <div style={{ width: 10, height: 10, borderRadius: '50%', background: cfg.dot }} />
+                  <span style={{ fontSize: 14, fontWeight: 600, color: '#374151' }}>{cfg.label}</span>
+                  <span style={{ fontSize: 12, color: '#94a3b8', background: '#f1f5f9', borderRadius: 20, padding: '2px 8px' }}>{topics.length} topics</span>
                 </div>
-                <div className="space-y-1">
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 12 }}>
                   {topics.map(t => (
-                    <TopicRow
-                      key={t.id}
-                      topic={t}
-                      confidence={conf}
-                      saving={saving === t.id}
-                      onRate={c => setRating(t.id, c)}
-                    />
+                    <TopicCard key={t.id} topic={t} confidence={conf} saving={saving === t.id} onRate={c => setRating(t.id, c)} />
                   ))}
                 </div>
               </div>
             );
           })}
           {green === ALL_TOPICS.length && (
-            <div className="text-center py-16">
-              <CheckCircle2 size={32} className="text-emerald-400 mx-auto mb-4"/>
-              <div className="font-serif text-2xl text-emerald-400">All topics exam ready.</div>
+            <div style={{ textAlign: 'center', padding: '48px 0' }}>
+              <CheckCircle2 size={36} style={{ color: '#10b981', margin: '0 auto 12px', display: 'block' }} />
+              <div style={{ fontSize: 18, fontWeight: 600, color: '#059669' }}>All topics exam ready!</div>
             </div>
           )}
         </div>
       )}
 
-      {/* TAB: A* BLOCKERS */}
+      {/* ── TAB: A* BLOCKERS ─────────────────────────────────────────── */}
       {activeTab === 'astar' && (
-        <div className="space-y-4">
-          <div className="border-l-2 border-red-500 bg-red-500/5 px-6 py-4">
-            <div className="flex items-center gap-2 mb-1">
-              <Zap size={14} className="text-red-400"/>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-red-400">Topics Stopping You From A*</span>
+        <div>
+          <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 10, padding: '14px 18px', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
+            <Zap size={16} style={{ color: '#ef4444', flexShrink: 0 }} />
+            <div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: '#991b1b' }}>Topics stopping you from A*</div>
+              <div style={{ fontSize: 12, color: '#b91c1c' }}>High-frequency exam topics where your confidence is red or amber. Fix these first.</div>
             </div>
-            <p className="text-xs text-zinc-400">High-frequency exam topics where your confidence is red or amber. Fix these first.</p>
           </div>
           {blockers.length === 0 ? (
-            <div className="text-center py-12 text-zinc-500 font-mono text-sm">No A* blockers detected — keep rating your topics.</div>
+            <div style={{ textAlign: 'center', padding: '48px 0', color: '#94a3b8', fontSize: 14 }}>
+              No A* blockers detected — keep rating your topics in the All Topics tab.
+            </div>
           ) : (
-            blockers.map((p, i) => (
-              <div key={p.topic.id} className="border border-red-500/20 bg-red-950/10 p-5">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="font-mono text-xs text-red-500">#{i + 1}</span>
-                      <Link href={`/revision/${p.topic.id}`} className="font-serif text-lg hover:text-amber-400 transition-colors">
-                        {p.topic.title}
-                      </Link>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {blockers.map((p, i) => (
+                <div key={p.topic.id} style={{ background: '#fff', border: '1px solid #fecaca', borderRadius: 10, padding: '16px 20px' }}>
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>
+                    <div style={{ width: 32, height: 32, background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: '#ef4444', flexShrink: 0 }}>#{i + 1}</div>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontSize: 14, fontWeight: 600, color: '#111827', marginBottom: 4 }}>{p.topic.title}</div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
+                        <span style={{ fontSize: 11, background: '#f1f5f9', color: '#374151', borderRadius: 4, padding: '2px 8px' }}>{p.topic.theme}</span>
+                        <span style={{ fontSize: 11, background: '#fef2f2', color: '#dc2626', borderRadius: 4, padding: '2px 8px', fontWeight: 600 }}>ROI: {p.estimatedROI}</span>
+                        <span style={{ fontSize: 11, background: '#f1f5f9', color: '#374151', borderRadius: 4, padding: '2px 8px' }}>Freq {p.topic.examFrequency}/5</span>
+                      </div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                        {p.reasons.map((r, j) => <span key={j} style={{ fontSize: 11, color: '#64748b' }}>→ {r}</span>)}
+                      </div>
                     </div>
-                    <div className="flex gap-2 flex-wrap mb-2">
-                      <Pill tone="zinc">{p.topic.theme}</Pill>
-                      <Pill tone={p.estimatedROI === 'very high' ? 'red' : 'amber'}>ROI: {p.estimatedROI}</Pill>
-                      <Pill tone="zinc">Freq {p.topic.examFrequency}/5</Pill>
-                    </div>
-                    <ul className="space-y-0.5">
-                      {p.reasons.map((r, j) => (
-                        <li key={j} className="text-xs text-zinc-400 flex items-start gap-1.5">
-                          <span className="text-red-500 mt-0.5">→</span> {r}
-                        </li>
-                      ))}
-                    </ul>
+                    <Link href={`/revision/${p.topic.id}`} style={{
+                      background: '#1e3a5f', color: '#fff', borderRadius: 7,
+                      padding: '7px 14px', fontSize: 12, fontWeight: 600, textDecoration: 'none',
+                      display: 'flex', alignItems: 'center', gap: 5, flexShrink: 0,
+                    }}>
+                      Study <ArrowRight size={11} />
+                    </Link>
                   </div>
-                  <Link href={`/revision/${p.topic.id}`}
-                    className="px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider bg-amber-500 hover:bg-amber-400 text-black transition-colors flex-shrink-0"
-                  >
-                    Revise →
-                  </Link>
                 </div>
-              </div>
-            ))
+              ))}
+            </div>
           )}
         </div>
       )}
@@ -286,92 +271,106 @@ export default function RevisionPage() {
   );
 }
 
-// ─── Row components ──────────────────────────────────────────────────────────
-
-function TopicRow({
-  topic, confidence, saving, onRate,
-}: {
-  topic: TopicRevision;
-  confidence: ConfidenceRating;
-  saving: boolean;
-  onRate: (c: ConfidenceRating) => void;
+/* ── Topic Card (SME-inspired) ─────────────────────────────────────────────── */
+function TopicCard({ topic, confidence, saving, onRate }: {
+  topic: TopicRevision; confidence: ConfidenceRating;
+  saving: boolean; onRate: (c: ConfidenceRating) => void;
 }) {
-  const cfg = CONFIDENCE_CONFIG[confidence];
-  return (
-    <div className="flex items-center gap-3 border border-zinc-900 hover:border-zinc-800 bg-zinc-950/20 px-4 py-3 group transition-colors">
-      {/* Status dot */}
-      <div className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${cfg.dot}`}/>
+  const cfg = CONF[confidence];
+  const isHigh = topic.examFrequency >= 4;
+  const isPredicted = topic.id === 't3_monopsony';
 
-      {/* Title + meta */}
-      <div className="flex-1 min-w-0">
-        <Link href={`/revision/${topic.id}`} className="text-sm text-zinc-200 hover:text-amber-400 transition-colors font-medium truncate block">
-          {topic.title}
+  return (
+    <div style={{
+      background: '#fff',
+      border: '1px solid #e2e8f0',
+      borderTop: `3px solid ${cfg.dot}`,
+      borderRadius: '0 0 10px 10px',
+      display: 'flex', flexDirection: 'column',
+      boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
+      transition: 'box-shadow 0.15s, transform 0.15s',
+    }}
+      onMouseEnter={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 12px rgba(0,0,0,0.08)'; (e.currentTarget as HTMLElement).style.transform = 'translateY(-1px)'; }}
+      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 1px 3px rgba(0,0,0,0.04)'; (e.currentTarget as HTMLElement).style.transform = 'translateY(0)'; }}
+    >
+      <div style={{ padding: '14px 16px', flex: 1 }}>
+        {/* Badges row */}
+        <div style={{ display: 'flex', gap: 4, marginBottom: 8, flexWrap: 'wrap' }}>
+          <span style={{ fontSize: 10, background: cfg.bg, color: cfg.color, border: `1px solid ${cfg.border}`, borderRadius: 4, padding: '2px 6px', fontWeight: 600 }}>
+            {cfg.label}
+          </span>
+          {isHigh && <span style={{ fontSize: 10, background: '#fff8f0', color: '#d97706', border: '1px solid #fde68a', borderRadius: 4, padding: '2px 6px', fontWeight: 600 }}>★ HIGH FREQ</span>}
+          {isPredicted && <span style={{ fontSize: 10, background: '#fef2f2', color: '#ef4444', border: '1px solid #fecaca', borderRadius: 4, padding: '2px 6px', fontWeight: 700 }}>⚡ PREDICTED</span>}
+        </div>
+
+        {/* Title */}
+        <Link href={`/revision/${topic.id}`} style={{ textDecoration: 'none' }}>
+          <div style={{ fontSize: 14, fontWeight: 600, color: '#111827', lineHeight: 1.35, marginBottom: 8 }}>
+            {topic.title}
+          </div>
         </Link>
-        <div className="flex items-center gap-1.5 mt-0.5">
-          <span className="text-[10px] font-mono text-zinc-600">{topic.theme}</span>
-          {topic.papers.map(p => <span key={p} className="text-[9px] font-mono text-zinc-700 border border-zinc-800 px-1">{p.replace('Paper ', 'P')}</span>)}
-          {topic.examFrequency >= 4 && <span className="text-[9px] font-mono text-amber-600">★ HIGH FREQ</span>}
-          {topic.id === 't3_monopsony' && <span className="text-[9px] font-mono text-red-500 animate-pulse">⚡ PREDICTED 2025</span>}
+
+        {/* Meta */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+          {topic.papers.map(p => (
+            <span key={p} style={{ fontSize: 10, background: '#f1f5f9', color: '#475569', borderRadius: 3, padding: '1px 6px' }}>{p}</span>
+          ))}
+          <span style={{ fontSize: 10, color: '#94a3b8' }}>{topic.keyTerms.length} key terms</span>
         </div>
       </div>
 
-      {/* Rating buttons */}
-      <div className="flex items-center gap-1 flex-shrink-0">
-        {saving && <span className="text-[10px] font-mono text-zinc-600 mr-1">saving…</span>}
-        {(['red', 'amber', 'green'] as const).map(c => (
-          <button
-            key={c}
-            onClick={() => onRate(confidence === c ? 'unrated' : c)}
-            className={`w-6 h-6 rounded-sm transition-all border ${
-              confidence === c
-                ? c === 'red' ? 'bg-red-500 border-red-400' : c === 'amber' ? 'bg-amber-500 border-amber-400' : 'bg-emerald-500 border-emerald-400'
-                : 'bg-transparent border-zinc-800 hover:border-zinc-600'
-            }`}
-            title={CONFIDENCE_CONFIG[c].label}
-          />
-        ))}
+      {/* Footer */}
+      <div style={{ padding: '10px 16px', borderTop: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        {/* RAG buttons */}
+        <div style={{ display: 'flex', gap: 4 }}>
+          {saving ? (
+            <span style={{ fontSize: 10, color: '#94a3b8' }}>saving…</span>
+          ) : (['red', 'amber', 'green'] as const).map(c => (
+            <button key={c} onClick={() => onRate(confidence === c ? 'unrated' : c)}
+              title={{ red: "Don't know", amber: 'Needs work', green: 'Exam ready' }[c]}
+              style={{
+                width: 22, height: 22, borderRadius: 4, border: 'none', cursor: 'pointer',
+                background: confidence === c
+                  ? (c === 'red' ? '#ef4444' : c === 'amber' ? '#f59e0b' : '#10b981')
+                  : '#f1f5f9',
+                transition: 'background 0.1s',
+              }}
+            />
+          ))}
+        </div>
+        <Link href={`/revision/${topic.id}`} style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: '#1e3a5f', textDecoration: 'none', fontWeight: 600 }}>
+          Study <ChevronRight size={12} />
+        </Link>
       </div>
-
-      <Link href={`/revision/${topic.id}`} className="text-zinc-700 group-hover:text-amber-400 transition-colors flex-shrink-0">
-        <ChevronRight size={14}/>
-      </Link>
     </div>
   );
 }
 
+/* ── Priority Row ──────────────────────────────────────────────────────────── */
 function PriorityRow({ item, rank, confidence }: {
-  item: ReturnType<typeof computePriorityList>[number];
-  rank: number;
-  confidence: ConfidenceRating;
+  item: ReturnType<typeof computePriorityList>[number]; rank: number; confidence: ConfidenceRating;
 }) {
-  const cfg = CONFIDENCE_CONFIG[confidence];
-  const roiColor = item.estimatedROI === 'very high' ? 'text-red-400' : item.estimatedROI === 'high' ? 'text-amber-400' : 'text-zinc-400';
+  const cfg = CONF[confidence];
   return (
-    <Link href={`/revision/${item.topic.id}`}
-      className="block border border-zinc-900 hover:border-amber-500/30 bg-zinc-950/20 p-4 transition-colors group"
-    >
-      <div className="flex items-start gap-4">
-        <div className="w-8 h-8 bg-zinc-900 border border-zinc-800 flex items-center justify-center flex-shrink-0">
-          <span className="font-mono text-xs text-zinc-400">{rank}</span>
-        </div>
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
-            <div className={`w-2.5 h-2.5 rounded-full ${cfg.dot} flex-shrink-0`}/>
-            <span className="font-serif text-base group-hover:text-amber-400 transition-colors">{item.topic.title}</span>
-            {item.topic.id === 't3_monopsony' && <span className="text-[9px] font-mono text-red-500 animate-pulse">⚡ PREDICTED</span>}
-          </div>
-          <div className="flex items-center gap-2 mb-2">
-            <Pill tone="zinc">{item.topic.theme}</Pill>
-            <span className={`text-[10px] font-mono uppercase ${roiColor}`}>ROI: {item.estimatedROI}</span>
-            <span className="text-[10px] font-mono text-zinc-600">Score: {item.priorityScore}/100</span>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {item.reasons.map((r, i) => (
-              <span key={i} className="text-[10px] text-zinc-500 bg-zinc-900 px-2 py-0.5">{r}</span>
-            ))}
+    <Link href={`/revision/${item.topic.id}`} style={{ textDecoration: 'none' }}>
+      <div style={{
+        background: '#fff', border: '1px solid #e2e8f0', borderRadius: 10, padding: '14px 18px',
+        display: 'flex', alignItems: 'center', gap: 14, transition: 'border-color 0.12s, box-shadow 0.12s',
+      }}
+        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = '#bfdbfe'; (e.currentTarget as HTMLElement).style.boxShadow = '0 2px 8px rgba(0,0,0,0.06)'; }}
+        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = '#e2e8f0'; (e.currentTarget as HTMLElement).style.boxShadow = 'none'; }}
+      >
+        <div style={{ width: 32, height: 32, background: '#f1f5f9', border: '1px solid #e2e8f0', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: '#374151', flexShrink: 0 }}>{rank}</div>
+        <div style={{ width: 8, height: 8, borderRadius: '50%', background: cfg.dot, flexShrink: 0 }} />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontSize: 14, fontWeight: 600, color: '#111827', marginBottom: 3 }}>{item.topic.title}</div>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            <span style={{ fontSize: 11, color: '#64748b' }}>{item.topic.theme}</span>
+            <span style={{ fontSize: 11, color: item.estimatedROI === 'very high' ? '#dc2626' : '#d97706', fontWeight: 600 }}>ROI: {item.estimatedROI}</span>
+            {item.reasons.slice(0, 2).map((r, i) => <span key={i} style={{ fontSize: 11, color: '#94a3b8' }}>· {r}</span>)}
           </div>
         </div>
-        <ChevronRight size={14} className="text-zinc-700 group-hover:text-amber-400 transition-colors mt-1 flex-shrink-0"/>
+        <ChevronRight size={15} style={{ color: '#94a3b8', flexShrink: 0 }} />
       </div>
     </Link>
   );
