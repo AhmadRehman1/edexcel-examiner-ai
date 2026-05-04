@@ -95,8 +95,8 @@ export default function HistoryPage() {
               <div className="flex-1 min-w-0">
                 <div className="text-sm text-zinc-200 truncate">{h.question_text}</div>
                 <div className="flex items-center gap-2 mt-1.5 flex-wrap">
-                  <Pill color="zinc">{h.paper_type}</Pill>
-                  <Pill color="zinc">{h.mark_tariff} marks</Pill>
+                  <Pill tone="zinc">{h.paper_type}</Pill>
+                  <Pill tone="zinc">{h.mark_tariff} marks</Pill>
                   {h.theme && <Pill color="zinc">{h.theme}</Pill>}
                   <span className="text-[10px] font-mono text-zinc-600">
                     {new Date(h.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
