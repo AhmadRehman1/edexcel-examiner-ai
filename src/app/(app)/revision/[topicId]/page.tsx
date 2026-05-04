@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { Pill } from '@/components/ui/primitives';
 import { TOPICS_BY_ID } from '@/lib/revision/content';
-import { DiagramRenderer } from '@/components/revision/EconDiagrams';
+import { DiagramRenderer } from '@/components/revision/EconDiagram<Pill tone="zinc">s';
 import type { DiagramId, ConfidenceRating } from '@/lib/revision/types';
 
 type Tab = 'notes' | 'diagrams' | 'eval' | 'astar' | 'traps';
@@ -81,8 +81,8 @@ export default function TopicPage({ params }: { params: Promise<{ topicId: strin
         <div className="flex items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2 flex-wrap">
-              <Pill color="zinc">{topic.theme}</Pill>
-              {topic.papers.map(p => <Pill key={p} color="zinc">{p}</Pill>)}
+              <Pill tone="zinc">{topic.theme}</Pill>
+              {topic.papers.map(p => <Pill key={p} tone="zinc">{p}</Pill>)}
               {topic.id === 't3_monopsony' && (
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider border border-red-500/50 text-red-400 bg-red-500/10 animate-pulse">
                   ⚡ Predicted 2025/26
