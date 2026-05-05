@@ -1,26 +1,11 @@
-import { redirect } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
 import AppNav from '@/components/nav/AppNav';
 
 export const dynamic = 'force-dynamic';
 
-export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  let user: Awaited<ReturnType<Awaited<ReturnType<typeof createClient>>['auth']['getUser']>>['data']['user'] = null;
-  try {
-    const supabase = await createClient();
-    const { data } = await supabase.auth.getUser();
-    user = data.user;
-  } catch {
-    redirect('/login');
-  }
-
-  if (!user) redirect('/login');
-
+export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div style={{ display: 'flex', minHeight: '100vh' }}>
-      <AppNav userEmail={user.email ?? ''} />
-
-      {/* Main content — offset by sidebar width */}
+      <AppNav />
       <div style={{ flex: 1, marginLeft: 240, minHeight: '100vh', background: '#f0f4f8', display: 'flex', flexDirection: 'column' }}>
         <main className="fade" style={{ flex: 1, maxWidth: 1140, margin: '0 auto', width: '100%', padding: '40px 48px' }}>
           {children}

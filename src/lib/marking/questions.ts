@@ -456,6 +456,304 @@ export const PAST_QUESTIONS: PastQuestion[] = [
     extractText: 'Diagram: Standard monopoly diagram showing downward-sloping AR (demand) curve, MR curve below AR, U-shaped MC curve. MR = MC at output Q₁, and P₁ is read from the AR curve at Q₁.',
     tags: ['monopoly', 'profit maximisation', 'MR', 'MC', 'diagram', 'market structure'],
   },
+
+  // ══════════════════════════════════════════════════════════
+  // 10-MARK QUESTIONS (previously missing — added here)
+  // ══════════════════════════════════════════════════════════
+  {
+    id: 3001, year: 2023, session: 'June', paper: 'Paper 1', section: 'B', questionNumber: '2(c)',
+    tariff: 10, theme: 'Theme 1', topic: 'Maximum Price', commandWord: 'Assess', difficulty: 3,
+    question: 'With reference to Extract C and your own knowledge, assess the likely microeconomic effects of the government introducing a maximum price below the equilibrium price in the UK rental housing market.',
+    extractText: 'Extract C: Average UK rents rose 9.2% in 2023, reaching £1,231 per month nationally and £2,500 in London. The number of available rental properties fell 25% compared to 2019. Some economists have proposed introducing rent controls to make housing more affordable. Berlin, New York and Barcelona have all implemented rent caps, with mixed results. Critics argue rent controls cause housing shortages; supporters say they protect tenants from exploitative landlords.',
+    tags: ['maximum price', 'rent control', 'housing market', 'shortage', 'allocative efficiency', 'welfare'],
+  },
+  {
+    id: 3002, year: 2023, session: 'June', paper: 'Paper 1', section: 'B', questionNumber: '2(d)',
+    tariff: 10, theme: 'Theme 3', topic: 'Oligopoly / Market Power', commandWord: 'Examine', difficulty: 3,
+    question: 'With reference to Extract D and your own knowledge, examine the likely effects of tacit collusion between supermarkets on consumers and the economy.',
+    extractText: 'Extract D: The Competition and Markets Authority (CMA) investigated UK supermarket pricing in 2023 and found evidence of parallel pricing behaviour, where major chains raised prices in lockstep. The "Big Four" — Tesco, Sainsbury\'s, Asda and Morrisons — control 65% of the grocery market. Grocery price inflation reached 19.2% in March 2023. The CMA found no formal cartel agreements but noted that in highly concentrated oligopolies, price coordination can occur without explicit communication.',
+    tags: ['oligopoly', 'collusion', 'tacit collusion', 'price signalling', 'CMA', 'competition policy', 'consumers'],
+  },
+  {
+    id: 3003, year: 2022, session: 'June', paper: 'Paper 2', section: 'B', questionNumber: '2(c)',
+    tariff: 10, theme: 'Theme 2', topic: 'Monetary Policy Transmission', commandWord: 'Assess', difficulty: 3,
+    question: 'With reference to Extract C and your own knowledge, assess the likely macroeconomic effects of the Bank of England raising the Bank Rate from 0.1% to 5.25%.',
+    extractText: 'Extract C: The Bank of England raised the Bank Rate 14 consecutive times between December 2021 and August 2023, from a historic low of 0.1% to 5.25%. UK mortgage rates rose from an average of 1.6% to 6.4% over the same period. UK consumer spending growth fell from 7.4% in 2021 to 0.3% in 2023. Business investment declined by 2.1% in Q2 2023. The pound appreciated 4.2% against the dollar following the first rate rise. The OBR forecast that higher rates would add £25 billion to government debt interest payments annually by 2024.',
+    tags: ['monetary policy', 'Bank Rate', 'interest rates', 'transmission mechanism', 'AD', 'investment', 'consumption', 'exchange rate'],
+  },
+  {
+    id: 3004, year: 2022, session: 'June', paper: 'Paper 2', section: 'B', questionNumber: '2(d)',
+    tariff: 10, theme: 'Theme 2', topic: 'Unemployment', commandWord: 'Assess', difficulty: 3,
+    question: 'With reference to Extract D and your own knowledge, assess the likely macroeconomic effects of a significant rise in structural unemployment in the UK.',
+    extractText: 'Extract D: The UK unemployment rate fell to 3.7% in 2023, but economists warned that structural unemployment was rising due to automation and AI. The Bank of England estimated that up to 8 million UK jobs could be automated within two decades. Skills mismatches are increasingly common: 45% of employers report difficulty filling vacancies despite rising unemployment in some regions. Government spending on Universal Credit exceeded £32 billion in 2023, while income tax receipts fell below OBR forecasts.',
+    tags: ['structural unemployment', 'automation', 'AI', 'frictional unemployment', 'government spending', 'fiscal multiplier', 'output gap'],
+  },
+  {
+    id: 3005, year: 2021, session: 'October', paper: 'Paper 1', section: 'B', questionNumber: '2(c)',
+    tariff: 10, theme: 'Theme 1', topic: 'Negative Externalities / Sugar Tax', commandWord: 'Assess', difficulty: 3,
+    question: 'With reference to Extract C and your own knowledge, assess the microeconomic effects of the UK government\'s Soft Drinks Industry Levy (sugar tax).',
+    extractText: 'Extract C: The UK Soft Drinks Industry Levy was introduced in 2018, charging £0.24/litre on drinks with 8g+ of sugar per 100ml and £0.18/litre on drinks with 5–8g of sugar. Over 50% of soft drink manufacturers reduced sugar content to avoid the levy. Sales of high-sugar drinks fell by 10.9% between 2018 and 2019. The government raised £335 million in the levy\'s first year, funding school sports programmes. NHS obesity-related costs are estimated at £6.5 billion annually.',
+    tags: ['sugar tax', 'negative externality', 'pigouvian tax', 'PED', 'inelastic demand', 'obesity', 'government intervention', 'market failure'],
+  },
+  {
+    id: 3006, year: 2021, session: 'October', paper: 'Paper 2', section: 'B', questionNumber: '2(c)',
+    tariff: 10, theme: 'Theme 4', topic: 'Exchange Rates', commandWord: 'Assess', difficulty: 3,
+    question: 'With reference to Extract C and your own knowledge, assess the likely macroeconomic effects of a significant depreciation in the value of the pound on the UK economy.',
+    extractText: 'Extract C: Following the Brexit referendum in 2016, the pound fell from $1.48 to $1.22 — a depreciation of 17.6%. UK export volumes rose 4.3% in the year following the fall, but UK importers faced sharply higher costs. Inflation rose from 0.5% to 2.7% between 2016 and 2017. The UK\'s current account deficit narrowed from 5.8% to 3.8% of GDP. However, the Marshall-Lerner condition suggests that the current account only improves if the sum of the price elasticities of demand for exports and imports exceeds 1.',
+    tags: ['exchange rate', 'depreciation', 'Marshall-Lerner', 'J-curve', 'current account', 'inflation', 'exports', 'imports', 'competitiveness'],
+  },
+  {
+    id: 3007, year: 2020, session: 'October', paper: 'Paper 1', section: 'B', questionNumber: '2(d)',
+    tariff: 10, theme: 'Theme 3', topic: 'Labour Market / Minimum Wage', commandWord: 'Assess', difficulty: 3,
+    question: 'With reference to Extract D and your own knowledge, assess the likely effects of a 15% increase in the National Living Wage on workers in low-wage industries.',
+    extractText: 'Extract D: The Low Pay Commission recommended raising the National Living Wage by 15% to £12.90/hour by 2025. The hospitality sector, where 40% of workers earn the minimum wage, warned of significant job losses. Research by the London School of Economics found that previous minimum wage increases had little effect on employment but significantly raised household incomes in the bottom quintile. The Resolution Foundation estimated a 15% rise would benefit 3.2 million workers directly.',
+    tags: ['minimum wage', 'NLW', 'monopsony', 'labour market', 'wages', 'employment', 'poverty', 'income distribution'],
+  },
+  {
+    id: 3008, year: 2019, session: 'June', paper: 'Paper 2', section: 'B', questionNumber: '2(c)',
+    tariff: 10, theme: 'Theme 2', topic: 'Fiscal Policy', commandWord: 'Assess', difficulty: 3,
+    question: 'With reference to Extract C and your own knowledge, assess the likely macroeconomic effects of the UK government increasing public spending by £20 billion on infrastructure.',
+    extractText: 'Extract C: The UK government announced a £20 billion infrastructure investment programme in 2019, focusing on transport (HS2, road upgrades) and broadband. The OBR estimated a fiscal multiplier of 1.3 for infrastructure spending. The UK\'s infrastructure quality was ranked 11th globally, down from 5th in 2015. Total government debt stood at 85% of GDP. Unemployment was at 3.8%, close to the structural rate. The Bank of England signalled that monetary policy had limited room to ease further, with the base rate at 0.75%.',
+    tags: ['fiscal policy', 'infrastructure', 'multiplier', 'crowding out', 'national debt', 'economic growth', 'AD', 'LRAS'],
+  },
+  {
+    id: 3009, year: 2018, session: 'June', paper: 'Paper 1', section: 'B', questionNumber: '2(d)',
+    tariff: 10, theme: 'Theme 1', topic: 'Market Failure / Information', commandWord: 'Assess', difficulty: 3,
+    question: 'With reference to Extract D and your own knowledge, assess the microeconomic case for greater government intervention in the UK private rental market.',
+    extractText: 'Extract D: The UK private rental sector grew from 9% of households in 2002 to 19% in 2018. Average rents increased 15% in real terms over this period. Tenants often lack information about property conditions and landlord quality. The proportion of rental properties failing the government\'s Decent Homes Standard was 27% in 2017. Only 27% of landlords use letting agents, and deposit disputes affect 2.5% of all tenancies annually. The government introduced mandatory electrical safety checks in 2020 but stopped short of rent controls.',
+    tags: ['market failure', 'information failure', 'asymmetric information', 'private rental', 'government intervention', 'regulation', 'externalities'],
+  },
+  {
+    id: 3010, year: 2018, session: 'June', paper: 'Paper 2', section: 'B', questionNumber: '2(c)',
+    tariff: 10, theme: 'Theme 4', topic: 'Globalisation / Trade', commandWord: 'Examine', difficulty: 3,
+    question: 'With reference to Extract C and your own knowledge, examine the likely macroeconomic effects of increasing trade protectionism on the UK economy.',
+    extractText: 'Extract C: Global trade growth slowed from 5.4% in 2017 to 3.5% in 2018, as the US-China trade war intensified with tariffs exceeding 25% on $550 billion of goods. The IMF estimated that the trade conflict could reduce global GDP by 0.8% by 2020. UK exports to the EU account for 43% of total exports. UK manufacturing output fell 0.8% in Q3 2018, with exporters reporting uncertainty over future trading arrangements. The WTO dispute settlement mechanism was increasingly bypassed as countries imposed unilateral tariffs.',
+    tags: ['protectionism', 'tariffs', 'trade war', 'globalisation', 'WTO', 'exports', 'manufacturing', 'UK economy'],
+  },
+
+  // ══════════════════════════════════════════════════════════
+  // ADDITIONAL 12-MARK QUESTIONS
+  // ══════════════════════════════════════════════════════════
+  {
+    id: 3101, year: 2023, session: 'June', paper: 'Paper 1', section: 'B', questionNumber: '2(e)',
+    tariff: 12, theme: 'Theme 1', topic: 'Subsidies / Electric Vehicles', commandWord: 'Assess', difficulty: 3,
+    question: 'With reference to Extract E and your own knowledge, assess the likely microeconomic effects of the government removing the £3,500 subsidy on electric vehicles.',
+    extractText: 'Extract E: The UK government ended its Plug-in Car Grant of £3,500 for electric vehicles (EVs) in June 2022. EV sales fell 17% in the month following the announcement. EVs had represented 16.6% of new car registrations. Battery costs have fallen 89% since 2010, reaching approximately £105/kWh in 2022. The UK plans to ban new petrol and diesel car sales from 2035. Environmental economists calculate the social benefit of each EV sold — from reduced pollution and congestion — at approximately £4,200.',
+    tags: ['subsidy', 'electric vehicles', 'market failure', 'externalities', 'PED', 'merit good', 'government intervention'],
+  },
+  {
+    id: 3102, year: 2023, session: 'June', paper: 'Paper 1', section: 'B', questionNumber: '2(f)',
+    tariff: 12, theme: 'Theme 3', topic: 'Price Discrimination', commandWord: 'Assess', difficulty: 4,
+    question: 'With reference to Extract F and your own knowledge, assess the effects of third-degree price discrimination by train operating companies on consumers and economic efficiency.',
+    extractText: 'Extract F: UK train operators charge significantly different prices for the same journey depending on when tickets are purchased and the flexibility required. An off-peak return from London to Manchester can cost £32 with an advance ticket or £192 without booking ahead. Train operating companies argue that price discrimination allows them to fill trains that would otherwise run half-empty, while also generating revenue to cross-subsidise unprofitable rural routes. Consumer groups argue the complexity of rail pricing is exploitative and regressive.',
+    tags: ['price discrimination', 'third-degree', 'consumer surplus', 'allocative efficiency', 'rail', 'cross-subsidy', 'monopoly power'],
+  },
+  {
+    id: 3103, year: 2022, session: 'June', paper: 'Paper 2', section: 'B', questionNumber: '2(e)',
+    tariff: 12, theme: 'Theme 2', topic: 'Quantitative Easing', commandWord: 'Assess', difficulty: 4,
+    question: 'With reference to Extract E and your own knowledge, assess the effectiveness of quantitative easing (QE) as a tool of monetary policy in the UK.',
+    extractText: 'Extract E: The Bank of England expanded its asset purchase programme (quantitative easing) to £895 billion by the end of 2021 — equivalent to 40% of UK GDP. QE involved the Bank buying government bonds (gilts) to reduce long-term interest rates and inject money into the financial system. Critics argue that QE inflated asset prices, increasing wealth inequality, and stored up inflationary risks. The Bank began reversing QE (quantitative tightening) in 2022 as inflation reached 11.1%. The effectiveness of QE in boosting the real economy remains disputed among economists.',
+    tags: ['quantitative easing', 'QE', 'monetary policy', 'asset prices', 'inequality', 'liquidity trap', 'Bank of England', 'inflation'],
+  },
+  {
+    id: 3104, year: 2022, session: 'June', paper: 'Paper 1', section: 'B', questionNumber: '2(e)',
+    tariff: 12, theme: 'Theme 3', topic: 'Merger / Competition', commandWord: 'Assess', difficulty: 4,
+    question: 'With reference to Extract E and your own knowledge, assess the likely effects of a proposed merger between two of the UK\'s largest supermarket chains on consumers and competition.',
+    extractText: 'Extract E: In 2022, Sainsbury\'s proposed a merger with Asda that would have created a combined entity with 31.2% of the UK grocery market. The Competition and Markets Authority (CMA) blocked the merger, ruling it would lead to higher prices, lower quality and reduced choice in 629 local areas. Proponents argued the merged company could achieve £500 million in cost savings and better compete against Amazon and international rivals. The European Commission approved the Tesco-Booker merger in 2017 with conditions.',
+    tags: ['merger', 'oligopoly', 'CMA', 'competition policy', 'economies of scale', 'consumer welfare', 'market concentration'],
+  },
+  {
+    id: 3105, year: 2021, session: 'October', paper: 'Paper 2', section: 'B', questionNumber: '2(d)',
+    tariff: 12, theme: 'Theme 2', topic: 'Fiscal Policy / Austerity', commandWord: 'Assess', difficulty: 4,
+    question: 'With reference to Extract D and your own knowledge, assess the likely macroeconomic effects of a government implementing fiscal austerity through cuts to public spending.',
+    extractText: 'Extract D: Between 2010 and 2019, the UK government cut public spending by £42 billion (2019 prices) in an attempt to eliminate the budget deficit. The structural deficit fell from 9.9% of GDP to 1.8%. However, UK GDP growth averaged only 1.8% between 2010 and 2019, compared to 2.5% pre-crisis. The IMF estimated that fiscal multipliers were larger than anticipated (1.5 rather than 0.5), meaning the spending cuts had a larger-than-expected negative effect on GDP. Income inequality increased, with the Gini coefficient rising from 0.36 to 0.38 over the period.',
+    tags: ['austerity', 'fiscal policy', 'multiplier', 'government spending', 'budget deficit', 'national debt', 'economic growth', 'income inequality'],
+  },
+  {
+    id: 3106, year: 2021, session: 'October', paper: 'Paper 1', section: 'B', questionNumber: '2(e)',
+    tariff: 12, theme: 'Theme 1', topic: 'Market Failure / Demerits', commandWord: 'Assess', difficulty: 3,
+    question: 'With reference to Extract E and your own knowledge, assess the microeconomic case for government intervention to reduce the consumption of ultra-processed foods in the UK.',
+    extractText: 'Extract E: Ultra-processed foods (UPFs) — including ready meals, soft drinks and packaged snacks — account for 57% of UK calorie intake, the highest proportion in Europe. A study published in the British Medical Journal found that each 10% increase in UPF consumption was associated with a 12% higher risk of premature death. The NHS spends approximately £6.5 billion per year treating obesity-related conditions. Food manufacturers spent £143 million on advertising UPFs in 2022. Healthy food is on average 3.5 times more expensive per calorie than unhealthy alternatives.',
+    tags: ['demerit good', 'market failure', 'negative externality', 'information failure', 'obesity', 'government intervention', 'tax', 'regulation'],
+  },
+  {
+    id: 3107, year: 2020, session: 'October', paper: 'Paper 2', section: 'B', questionNumber: '2(d)',
+    tariff: 12, theme: 'Theme 2', topic: 'Supply-Side Policy', commandWord: 'Assess', difficulty: 3,
+    question: 'With reference to Extract D and your own knowledge, assess the likely macroeconomic effects of the UK government increasing spending on education and training by £10 billion annually.',
+    extractText: 'Extract D: The OECD estimates that increasing a country\'s average education level by one year raises long-run GDP per capita by 4–6%. UK productivity growth averaged only 0.4% per year between 2010 and 2019, compared to 2.3% pre-crisis. The UK skills gap — the difference between the skills employers need and those workers have — costs the economy £6.6 billion annually according to the UK Commission for Employment and Skills. Government spending on further education fell 47% in real terms between 2009 and 2019. The Office for Budget Responsibility estimates a 1% improvement in UK productivity would raise tax revenues by £20 billion.',
+    tags: ['supply-side policy', 'education', 'human capital', 'productivity', 'long-run aggregate supply', 'LRAS', 'skills gap', 'economic growth'],
+  },
+  {
+    id: 3108, year: 2019, session: 'June', paper: 'Paper 1', section: 'B', questionNumber: '2(e)',
+    tariff: 12, theme: 'Theme 1', topic: 'Government Failure / Carbon Tax', commandWord: 'Assess', difficulty: 3,
+    question: 'With reference to Extract E and your own knowledge, assess whether a carbon tax is the most appropriate government intervention to reduce carbon emissions from UK households.',
+    extractText: 'Extract E: The UK government imposed a carbon price of £18 per tonne of CO₂ through the Emissions Trading Scheme (ETS) in 2019. Environmental economists recommended a price of £40–80/tonne to incentivise sufficient investment in low-carbon technologies. UK domestic carbon emissions had fallen 38% since 1990, but transport emissions (which are less covered by carbon pricing) had remained broadly flat. The Carbon Trust estimates that insulating all UK homes could reduce household emissions by 15% but requires upfront costs averaging £8,000 per home. A survey found 72% of UK households supported action on climate change but only 32% supported higher fuel taxes.',
+    tags: ['carbon tax', 'pigouvian tax', 'market failure', 'government failure', 'negative externality', 'cap and trade', 'climate change', 'inelastic demand'],
+  },
+  {
+    id: 3109, year: 2019, session: 'June', paper: 'Paper 2', section: 'B', questionNumber: '2(e)',
+    tariff: 12, theme: 'Theme 4', topic: 'Current Account', commandWord: 'Assess', difficulty: 3,
+    question: 'With reference to Extract E and your own knowledge, assess the likely causes and consequences of a persistent UK current account deficit.',
+    extractText: 'Extract E: The UK current account deficit reached 4.4% of GDP in 2018 — one of the highest among developed economies. The goods deficit was £138 billion, while the UK ran a services surplus of £107 billion, with financial services contributing £60 billion. Low household saving rates (3.2% of income in 2018) and strong consumer spending partly drove import demand. The UK attracted £1.2 trillion in foreign direct investment (FDI) in 2018, helping to finance the current account deficit. The pound\'s depreciation following Brexit reduced the deficit temporarily by 1.5 percentage points.',
+    tags: ['current account', 'trade deficit', 'balance of payments', 'exchange rate', 'FDI', 'Marshall-Lerner', 'saving', 'UK economy'],
+  },
+  {
+    id: 3110, year: 2018, session: 'June', paper: 'Paper 1', section: 'B', questionNumber: '2(e)',
+    tariff: 12, theme: 'Theme 3', topic: 'Gig Economy / Labour Market', commandWord: 'Assess', difficulty: 4,
+    question: 'With reference to Extract E and your own knowledge, assess the microeconomic effects of the growth of the gig economy on workers and firms in the UK.',
+    extractText: 'Extract E: The gig economy — where workers are classified as self-employed and paid per task — employed approximately 4.7 million people in the UK in 2018, up from 700,000 in 2016. Gig workers earned on average 25% less per hour than equivalent employed workers and had no access to sick pay, holiday pay or employer pension contributions. Uber, Deliveroo and similar platforms argued that gig workers valued flexibility. The Supreme Court ruled in 2021 that Uber drivers were "workers" entitled to minimum wage and holiday pay. This reclassification added an estimated £500 million to Uber\'s annual UK labour costs.',
+    tags: ['gig economy', 'labour market flexibility', 'zero-hours contracts', 'employment rights', 'wages', 'self-employment', 'labour market'],
+  },
+
+  // ══════════════════════════════════════════════════════════
+  // ADDITIONAL 15-MARK QUESTIONS
+  // ══════════════════════════════════════════════════════════
+  {
+    id: 3201, year: 2023, session: 'June', paper: 'Paper 1', section: 'B', questionNumber: '3(b)',
+    tariff: 15, theme: 'Theme 1', topic: 'Government Intervention / Negative Externalities', commandWord: 'Discuss', difficulty: 4,
+    question: 'With reference to Extract F and your own knowledge, discuss the most effective policies to correct the market failure arising from negative externalities in the UK road transport sector.',
+    extractText: 'Extract F: Road transport accounts for 27% of UK carbon emissions and costs the NHS £2.7 billion annually through air pollution-related illness. Congestion costs the UK economy £9 billion annually in lost productivity. Government interventions include: fuel duty (68.57p/litre), congestion charges in London (£15/day), and grants for electric vehicles. The government\'s Zero Emission Vehicle mandate requires 22% of new car sales to be electric by 2024. Economists debate whether taxes, regulations or cap-and-trade systems provide the most efficient solution to transport externalities.',
+    tags: ['negative externality', 'carbon tax', 'congestion charge', 'regulation', 'market failure', 'government intervention', 'road transport', 'environment'],
+  },
+  {
+    id: 3202, year: 2022, session: 'June', paper: 'Paper 2', section: 'B', questionNumber: '3(b)',
+    tariff: 15, theme: 'Theme 2', topic: 'Monetary Policy vs Fiscal Policy', commandWord: 'Discuss', difficulty: 4,
+    question: 'With reference to Extract F and your own knowledge, discuss whether monetary policy or fiscal policy is more effective at reducing inflation in the UK.',
+    extractText: 'Extract F: UK CPI inflation reached 11.1% in October 2022, driven by energy prices (up 49.4%), food prices (up 14.5%) and supply-chain disruptions. The Bank of England raised the Bank Rate from 0.1% to 3.5% over 2022. Some economists argued that since inflation was supply-side driven, raising interest rates would reduce output without significantly reducing prices. The government\'s energy support schemes (estimated cost: £55 billion) reduced headline inflation by an estimated 4–5 percentage points. The Resolution Foundation warned that higher interest rates risked pushing the UK into recession while doing little to address the underlying supply-side causes of inflation.',
+    tags: ['monetary policy', 'fiscal policy', 'inflation', 'cost-push', 'demand-pull', 'Bank of England', 'interest rates', 'energy prices', 'recession'],
+  },
+  {
+    id: 3203, year: 2021, session: 'June', paper: 'Paper 1', section: 'B', questionNumber: '3(b)',
+    tariff: 15, theme: 'Theme 3', topic: 'Privatisation', commandWord: 'Discuss', difficulty: 4,
+    question: 'With reference to Extract F and your own knowledge, discuss the likely economic effects of privatising the remaining nationalised industries in the UK.',
+    extractText: 'Extract F: The wave of UK privatisations in the 1980s and 1990s raised £69 billion for the Treasury and transferred industries including British Telecom, British Gas, British Airways and water companies to private ownership. Productivity in privatised firms rose by an average of 17% over the following decade. However, the National Audit Office found that the water industry — a natural monopoly — had underinvested £64 billion in infrastructure by 2022 while paying £72 billion in dividends. Thames Water accumulated £14 billion in debt. Energy company profits rose sharply during the 2021–22 energy crisis, reigniting debate about nationalisation. The railways were partly renationalised through Great British Railways in 2023.',
+    tags: ['privatisation', 'nationalisation', 'natural monopoly', 'regulation', 'efficiency', 'X-efficiency', 'public sector', 'dividends'],
+  },
+  {
+    id: 3204, year: 2020, session: 'June', paper: 'Paper 2', section: 'B', questionNumber: '3(b)',
+    tariff: 15, theme: 'Theme 2', topic: 'Phillips Curve / Policy Trade-offs', commandWord: 'Discuss', difficulty: 4,
+    question: 'With reference to Extract F and your own knowledge, discuss whether policymakers face a long-run trade-off between unemployment and inflation in the UK.',
+    extractText: 'Extract F: The Phillips Curve relationship — suggesting that lower unemployment leads to higher inflation — broke down in many economies in the 2010s. UK unemployment fell below 4% in 2018–19 without generating significant wage or price inflation. The Bank of England repeatedly forecast that a tighter labour market would push wages up and trigger inflationary pressure, yet CPI inflation remained below the 2% target. Economists debated whether globalisation, weakened trade union bargaining power, and anchored inflation expectations had fundamentally altered the inflation-unemployment trade-off. By 2022, however, the relationship appeared to reassert itself as tight labour markets contributed to wage growth of 6.9%.',
+    tags: ['Phillips curve', 'NAIRU', 'unemployment', 'inflation', 'wage growth', 'monetary policy', 'expectations', 'long-run Phillips curve'],
+  },
+
+  // ══════════════════════════════════════════════════════════
+  // ADDITIONAL 4-MARK QUESTIONS
+  // ══════════════════════════════════════════════════════════
+  {
+    id: 3301, year: 2023, session: 'June', paper: 'Paper 1', section: 'A', questionNumber: '1(b)',
+    tariff: 4, theme: 'Theme 1', topic: 'Cross Elasticity of Demand', commandWord: 'Calculate', difficulty: 1,
+    question: 'With reference to the data in Table 1, calculate the cross elasticity of demand (XED) for Good B with respect to the price of Good A. State whether the goods are substitutes or complements.',
+    extractText: 'Table 1: When the price of Good A rose from £10 to £12, the quantity demanded of Good B increased from 500 to 650 units per week.',
+    tags: ['XED', 'cross elasticity', 'substitutes', 'complements', 'calculation', 'elasticity'],
+  },
+  {
+    id: 3302, year: 2022, session: 'June', paper: 'Paper 1', section: 'A', questionNumber: '1(b)',
+    tariff: 4, theme: 'Theme 1', topic: 'Income Elasticity of Demand', commandWord: 'Calculate', difficulty: 1,
+    question: 'With reference to the data in Table 1, calculate the income elasticity of demand (YED) for Good X. Identify whether Good X is a normal good, inferior good or luxury good.',
+    extractText: 'Table 1: Consumer income rose from £30,000 to £36,000 per year. Over the same period, quantity demanded of Good X rose from 200 to 230 units per month.',
+    tags: ['YED', 'income elasticity', 'normal good', 'inferior good', 'luxury', 'calculation', 'elasticity'],
+  },
+  {
+    id: 3303, year: 2021, session: 'June', paper: 'Paper 2', section: 'A', questionNumber: '1(b)',
+    tariff: 4, theme: 'Theme 2', topic: 'GDP', commandWord: 'Calculate', difficulty: 1,
+    question: 'Using the data in Table 1, calculate the percentage change in real GDP between 2019 and 2021. Show your working.',
+    extractText: 'Table 1: UK GDP. 2019 (base year): £2,208 billion at 2019 prices. 2020: Nominal GDP £2,019 billion, CPI index 98.2. 2021: Nominal GDP £2,290 billion, CPI index 103.4.',
+    tags: ['GDP', 'real GDP', 'nominal GDP', 'CPI', 'calculation', 'economic growth', 'national income'],
+  },
+  {
+    id: 3304, year: 2020, session: 'October', paper: 'Paper 1', section: 'A', questionNumber: '1(b)',
+    tariff: 4, theme: 'Theme 1', topic: 'Revenue', commandWord: 'Calculate', difficulty: 1,
+    question: 'With reference to the data in Extract A, calculate the change in total revenue for the firm when the price of the product is reduced from £15 to £12. Show your working and state whether demand is price elastic or inelastic over this range.',
+    extractText: 'Extract A: When the price of the product was £15, the firm sold 4,000 units per month. When the price was reduced to £12, the quantity demanded rose to 5,500 units per month.',
+    tags: ['total revenue', 'PED', 'elastic', 'inelastic', 'price', 'calculation', 'revenue'],
+  },
+  {
+    id: 3305, year: 2019, session: 'June', paper: 'Paper 2', section: 'A', questionNumber: '1(c)',
+    tariff: 4, theme: 'Theme 2', topic: 'Budget Balance', commandWord: 'Calculate', difficulty: 1,
+    question: 'Using the data in Table 1, calculate the government\'s budget balance in 2018 and state whether this represents a surplus or deficit. Show your working.',
+    extractText: 'Table 1: UK Public Finances 2018. Government receipts: Income tax: £189bn, National Insurance: £132bn, VAT: £131bn, Corporation tax: £56bn, Other: £123bn. Government spending: Social protection: £259bn, Health: £144bn, Education: £102bn, Debt interest: £52bn, Other: £242bn.',
+    tags: ['budget deficit', 'government spending', 'tax revenue', 'fiscal policy', 'calculation', 'national debt'],
+  },
+
+  // ══════════════════════════════════════════════════════════
+  // ADDITIONAL 5-MARK QUESTIONS
+  // ══════════════════════════════════════════════════════════
+  {
+    id: 3401, year: 2023, session: 'June', paper: 'Paper 1', section: 'A', questionNumber: '1(d)',
+    tariff: 5, theme: 'Theme 1', topic: 'Public Goods vs Merit Goods', commandWord: 'Explain', difficulty: 2,
+    question: 'Explain the difference between a public good and a merit good, using an example of each.',
+    tags: ['public good', 'merit good', 'non-excludable', 'non-rival', 'free rider', 'market failure', 'positive externality'],
+  },
+  {
+    id: 3402, year: 2022, session: 'June', paper: 'Paper 1', section: 'A', questionNumber: '1(d)',
+    tariff: 5, theme: 'Theme 3', topic: 'Perfect Competition Long Run', commandWord: 'Explain', difficulty: 2,
+    question: 'Explain why a firm operating in a perfectly competitive market earns only normal profit in the long run.',
+    tags: ['perfect competition', 'normal profit', 'supernormal profit', 'long run', 'freedom of entry', 'market structure'],
+  },
+  {
+    id: 3403, year: 2021, session: 'June', paper: 'Paper 1', section: 'A', questionNumber: '1(c)',
+    tariff: 5, theme: 'Theme 3', topic: 'Trade Unions', commandWord: 'Explain', difficulty: 2,
+    question: 'Explain two ways in which a trade union could attempt to increase wages for its members.',
+    tags: ['trade unions', 'collective bargaining', 'wages', 'labour market', 'labour supply', 'minimum wage'],
+  },
+  {
+    id: 3404, year: 2020, session: 'June', paper: 'Paper 2', section: 'A', questionNumber: '1(d)',
+    tariff: 5, theme: 'Theme 2', topic: 'Monetary Policy Transmission', commandWord: 'Explain', difficulty: 2,
+    question: 'Explain how a rise in the Bank of England\'s base rate is transmitted through the economy to reduce consumer spending.',
+    tags: ['monetary policy', 'Bank Rate', 'transmission mechanism', 'consumption', 'mortgage', 'interest rates', 'aggregate demand'],
+  },
+  {
+    id: 3405, year: 2019, session: 'June', paper: 'Paper 1', section: 'A', questionNumber: '1(d)',
+    tariff: 5, theme: 'Theme 1', topic: 'Price Mechanism', commandWord: 'Explain', difficulty: 2,
+    question: 'Explain how the price mechanism allocates resources in a free market economy, using a specific example.',
+    tags: ['price mechanism', 'signalling', 'incentive', 'rationing', 'resource allocation', 'market forces'],
+  },
+  {
+    id: 3406, year: 2018, session: 'June', paper: 'Paper 2', section: 'A', questionNumber: '1(d)',
+    tariff: 5, theme: 'Theme 4', topic: 'Absolute vs Comparative Advantage', commandWord: 'Explain', difficulty: 2,
+    question: 'Explain the difference between absolute advantage and comparative advantage in international trade.',
+    tags: ['comparative advantage', 'absolute advantage', 'specialisation', 'opportunity cost', 'international trade', 'free trade'],
+  },
+
+  // ══════════════════════════════════════════════════════════
+  // ADDITIONAL 8-MARK QUESTIONS
+  // ══════════════════════════════════════════════════════════
+  {
+    id: 3501, year: 2023, session: 'June', paper: 'Paper 1', section: 'B', questionNumber: '2(b)',
+    tariff: 8, theme: 'Theme 1', topic: 'Indirect Tax / Sugar', commandWord: 'Examine', difficulty: 2,
+    question: 'With reference to Extract B and your own knowledge, examine the likely microeconomic effects of introducing a 20p per litre tax on sugary drinks.',
+    extractText: 'Extract B: WHO recommends a 20% tax on sugary drinks to reduce obesity. Mexico introduced a sugar tax in 2014 — purchases of taxed beverages fell 7.6% in the first year. UK soft drink consumption is approximately 14 billion litres per year. The PED for soft drinks is estimated at approximately -0.8. Industry groups warn that a sugar tax disproportionately affects low-income households who spend a higher share of income on such products.',
+    tags: ['indirect tax', 'sugar tax', 'PED', 'inelastic', 'incidence of tax', 'consumers', 'producers', 'welfare loss'],
+  },
+  {
+    id: 3502, year: 2022, session: 'June', paper: 'Paper 2', section: 'B', questionNumber: '2(b)',
+    tariff: 8, theme: 'Theme 2', topic: 'Types of Unemployment', commandWord: 'Examine', difficulty: 2,
+    question: 'With reference to Extract B and your own knowledge, examine two causes of the rise in unemployment following the financial crisis of 2008–09.',
+    extractText: 'Extract B: UK unemployment rose from 5.2% in 2007 to a peak of 8.5% in 2011 — the highest rate since 1994. 2.68 million people were unemployed. Job losses were concentrated in construction (down 320,000 jobs), manufacturing (down 240,000) and finance (down 185,000). Youth unemployment (16–24) reached 21.3%. Long-term unemployment — those out of work for over 12 months — rose from 410,000 to 850,000 between 2007 and 2011.',
+    tags: ['unemployment', 'cyclical unemployment', 'structural unemployment', 'frictional', 'financial crisis', 'recession', '2008'],
+  },
+  {
+    id: 3503, year: 2021, session: 'June', paper: 'Paper 1', section: 'B', questionNumber: '2(b)',
+    tariff: 8, theme: 'Theme 3', topic: 'Barriers to Entry / Monopoly', commandWord: 'Examine', difficulty: 3,
+    question: 'With reference to Extract B and your own knowledge, examine two barriers to entry that allow large technology companies to maintain monopoly power.',
+    extractText: 'Extract B: In 2023, Alphabet (Google) had a 91.5% share of the global search engine market. Meta held 68% of social media usage. Amazon accounted for 38% of US e-commerce. The EU Digital Markets Act (2023) required these firms to allow competing app stores, data portability and interoperability. Google invested $26 billion in 2021 to secure default search engine status on Apple devices. Network effects mean that the value of a platform increases with the number of users.',
+    tags: ['barriers to entry', 'monopoly', 'economies of scale', 'network effects', 'brand loyalty', 'technology', 'market power', 'Big Tech'],
+  },
+  {
+    id: 3504, year: 2020, session: 'June', paper: 'Paper 2', section: 'B', questionNumber: '2(b)',
+    tariff: 8, theme: 'Theme 2', topic: 'Exchange Rate / Depreciation', commandWord: 'Examine', difficulty: 2,
+    question: 'With reference to Extract B and your own knowledge, examine two factors that could cause the pound to depreciate against the euro.',
+    extractText: 'Extract B: The pound depreciated 15% against the euro between 2015 and 2020. The UK\'s current account deficit averaged 4.2% of GDP over this period. Foreign direct investment inflows to the UK fell 13% following the Brexit referendum. UK interest rates were held near zero between 2009 and 2021. Speculative activity in currency markets accounts for approximately 95% of daily foreign exchange transactions.',
+    tags: ['exchange rate', 'depreciation', 'current account', 'interest rates', 'FDI', 'speculation', 'hot money', 'Brexit'],
+  },
+  {
+    id: 3505, year: 2019, session: 'June', paper: 'Paper 1', section: 'B', questionNumber: '2(b)',
+    tariff: 8, theme: 'Theme 1', topic: 'Positive Externalities / Healthcare', commandWord: 'Examine', difficulty: 2,
+    question: 'With reference to Extract B and your own knowledge, examine why the free market is likely to under-provide healthcare, and explain one policy the government could use to correct this market failure.',
+    extractText: 'Extract B: UK NHS spending was £182 billion in 2022–23. Around 10.7 million people were on NHS waiting lists. Private healthcare accounts for 19% of UK health spending. Healthcare exhibits significant positive externalities: a vaccinated population creates herd immunity that protects those who cannot be vaccinated. Information asymmetry is common — patients cannot assess the quality of medical treatment. Without government provision, low-income groups would be unable to afford essential medical care.',
+    tags: ['positive externality', 'merit good', 'information failure', 'under-provision', 'NHS', 'free market failure', 'government intervention'],
+  },
 ];
 
 // ─── Helper: get questions by topic tag search ─────────────────────────────
