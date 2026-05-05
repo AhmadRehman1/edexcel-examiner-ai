@@ -190,13 +190,12 @@ function drawTOC(doc, topics) {
   topics.forEach((t, i) => {
     needRoom(doc, 18);
     const high = t.examFrequency >= 4;
+    const line = `${String(i + 1).padStart(2, ' ')}.  ${t.title}${high ? '  ★' : ''}`;
     doc.fontSize(9.5)
        .font(high ? 'Helvetica-Bold' : 'Helvetica')
        .fillColor(high ? NV : MD)
-       .text(`${i + 1}.  ${t.title}`, ML, doc.y, { width: pageW(doc) - 50, continued: true });
-    if (high) doc.fillColor(AM).text('  ★', { continued: false });
-    else doc.text('', { continued: false });
-    doc.y += 1;
+       .text(line, ML, doc.y, { width: pageW(doc), lineBreak: false });
+    doc.moveDown(0.35);
   });
   doc.moveDown(0.5);
   doc.fontSize(8.5).fillColor(MU)

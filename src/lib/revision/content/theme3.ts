@@ -428,6 +428,58 @@ Empirical evidence (UK 2016-2024): NLW raised from £7.20 to £11.44 → employm
     likelyAngles: ['"Assess the view that labour market discrimination is a form of market failure requiring government intervention."'],
   },
 
+  // ─── SPEC GAP 3.1: Business Growth ───────────────────────────────────────
+  {
+    id: 't3_business_growth',
+    theme: 'Theme 3',
+    papers: ['Paper 1', 'Paper 3'],
+    title: 'Business Growth — Integration, Mergers & Demergers',
+    examFrequency: 3,
+    paper3Weight: 2,
+    diagramIds: ['cost_curves'],
+    keyTerms: [
+      { term: 'Organic (internal) growth', definition: 'A firm grows by expanding its own operations — opening new branches, hiring more staff, developing new products. Slower but lower risk than mergers.' },
+      { term: 'Horizontal integration', definition: 'Merger between firms at the same stage of production in the same industry (e.g. two supermarkets merging). Gains market share, exploits economies of scale.' },
+      { term: 'Vertical integration (forward)', definition: 'Acquiring a firm closer to the final consumer (e.g. a manufacturer buying a retailer). Controls distribution, eliminates retailer markup.' },
+      { term: 'Vertical integration (backward)', definition: 'Acquiring a firm at an earlier stage of production (e.g. a manufacturer buying a supplier). Secures supply chain, reduces input costs.' },
+      { term: 'Conglomerate integration', definition: 'Merger between firms in completely different industries (e.g. a bank buying a food company). Diversification reduces risk but may create diseconomies of scale.' },
+      { term: 'Demerger', definition: 'A firm splits into two or more separate businesses. Reasons: to focus on core competencies, to raise capital, to avoid regulation, or because the conglomerate is worth less than the sum of its parts.' },
+    ],
+    coreChain: 'Firm chooses growth strategy → organic growth: slow, uses retained profits, lower risk → OR mergers/acquisitions: faster growth, achieves economies of scale, increases market power → horizontal: same stage (market share) → vertical: different stage (supply chain control) → conglomerate: diversification → BUT: diseconomies of scale may arise (coordination problems, communication failures) → or merger fails (culture clash, overvaluation) → demerger may follow to re-focus on core competencies.',
+    evaluationPoints: [
+      'Mergers may be motivated by managers\' desire to run larger firms (empire building — principal-agent problem) rather than shareholder profit maximisation.',
+      'Vertical integration reduces costs but can create X-inefficiency — without competitive pressure from market suppliers, in-house production may become less efficient.',
+      'Conglomerate mergers: empirical evidence suggests they often destroy shareholder value (conglomerate discount) because diverse businesses are hard to manage effectively.',
+      'Demergers can increase value: spinning off a subsidiary allows it to be managed independently with its own share price incentives — can unlock hidden value.',
+      'Government intervention: large mergers are reviewed by the Competition and Markets Authority (CMA) — can be blocked if they substantially reduce competition.',
+    ],
+    commonMistakes: [
+      'Confusing vertical integration direction: BACKWARD = toward raw materials (further from consumer); FORWARD = toward retail (closer to consumer).',
+      'Assuming all mergers are horizontal — categorise correctly before evaluating.',
+    ],
+    examTraps: ['The CMA scrutinises horizontal mergers most closely (reduce competition in same market) — mention this in policy questions about mergers.'],
+    realWorldExamples: [
+      'Horizontal: Asda + Sainsbury\'s merger attempt (2019) — blocked by CMA on competition grounds.',
+      'Vertical (backward): Apple manufacturing its own chips (M1/M2) — reduced dependence on Intel.',
+      'Conglomerate: General Electric — vast conglomerate that demerged into three companies (2021-24) after decades of underperformance.',
+      'Demerger: BT separated its infrastructure arm (Openreach) — regulators pushed for structural separation to promote competition.',
+    ],
+    howExaminersAskThis: [
+      '"Explain two advantages of horizontal integration for a firm."',
+      '"Assess the likely impact of a conglomerate merger on firms, consumers and the government."',
+      '"Explain why a firm might choose to demerge."',
+    ],
+    synopticLinks: [
+      'P3: Mergers and market power → competition policy (CMA, regulation) → links to monopoly theory and government intervention.',
+      'P3: Business growth → economies of scale → LRAS effects → supply-side policy.',
+    ],
+    aStarApproach: 'Distinguish clearly between types of integration in your opening. Evaluate each using a different economic argument: horizontal (market power vs economies of scale), vertical (supply security vs X-inefficiency), conglomerate (diversification vs diseconomies). Always bring in the principal-agent dimension.',
+    likelyAngles: [
+      '"Assess the likely effects of a merger between two large competing firms on consumers and the economy."',
+      '"Evaluate the view that vertical integration always benefits a firm."',
+    ],
+  },
+
   // ─── SPEC GAP: Business Objectives ───────────────────────────────────────
   {
     id: 't3_business_objectives',

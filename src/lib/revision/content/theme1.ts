@@ -726,4 +726,88 @@ export const THEME1_TOPICS: TopicRevision[] = [
     aStarApproach: 'Connect factor immobility to supply-side policy: state clearly HOW each policy (apprenticeships, housing reform, regional investment) addresses a specific type of immobility.',
     likelyAngles: ['"Explain why geographical and occupational immobility may cause persistent unemployment."'],
   },
+
+  // ─── SPEC GAP 1.1.5: Specialisation & Division of Labour ─────────────────
+  {
+    id: 't1_specialisation',
+    theme: 'Theme 1',
+    papers: ['Paper 1', 'Paper 3'],
+    title: 'Specialisation, Division of Labour & Money',
+    examFrequency: 2,
+    paper3Weight: 2,
+    diagramIds: ['ppf'],
+    keyTerms: [
+      { term: 'Specialisation', definition: 'When individuals, firms or countries concentrate on producing the goods or services they are most efficient at, then trade for the rest.' },
+      { term: 'Division of labour', definition: 'Breaking production into separate tasks, each performed by different workers. Associated with Adam Smith\'s pin factory example.' },
+      { term: 'Comparative advantage', definition: 'A country (or individual) has a comparative advantage in a good if its opportunity cost of producing it is lower than others\' — the basis for gains from trade.' },
+      { term: 'Money — functions', definition: 'Medium of exchange (avoids barter double coincidence of wants); measure of value; store of value; method of deferred payment.' },
+    ],
+    coreChain: 'Workers/countries specialise in tasks/goods where they have comparative advantage → output per worker rises (productivity gains from specialisation) → goods are traded → both parties can consume beyond their own PPF → BUT specialisation creates interdependence → if trade breaks down (war, supply chain disruption), specialised economies are vulnerable.',
+    evaluationPoints: [
+      'Division of labour raises productivity but increases alienation and de-skilling — workers may become bored and less motivated (Braverman\'s deskilling critique).',
+      'Specialisation creates vulnerability: overspecialisation (e.g. monoculture crops, one-industry towns) leaves economies exposed to demand or supply shocks for that single product.',
+      'Comparative advantage assumes no transport costs, no barriers to trade, and constant returns to scale — all questionable in reality.',
+      'The gains from specialisation and trade are not automatically equally distributed — workers in declining industries bear adjustment costs.',
+    ],
+    commonMistakes: [
+      'Confusing absolute advantage (producing more efficiently) with comparative advantage (lower opportunity cost) — trade is determined by comparative, not absolute advantage.',
+      'Saying specialisation always benefits all workers — it creates structural unemployment for those whose skills become obsolete.',
+    ],
+    examTraps: ['The four functions of money: a common short-answer question — learn all four with a brief explanation of each.'],
+    realWorldExamples: [
+      'UK financial sector: comparative advantage in financial services → large export earner → BUT exposed to global financial crises.',
+      'Adam Smith\'s pin factory: 10 workers specialising in 18 tasks → 48,000 pins/day vs ~200 if each made pins alone.',
+    ],
+    howExaminersAskThis: [
+      '"Explain the advantages and disadvantages of specialisation and the division of labour."',
+      '"State and explain two functions of money."',
+      '"Using the concept of comparative advantage, explain why trade is beneficial."',
+    ],
+    synopticLinks: ['P3: Comparative advantage underlies international trade theory in Theme 4 — connects micro (opportunity cost) to macro (current account, export-led growth).'],
+    aStarApproach: 'Go beyond listing advantages — evaluate the conditions under which specialisation breaks down (supply chain disruptions, protectionism). Use the concept of opportunity cost precisely and connect to the PPF diagram.',
+    likelyAngles: ['"Assess the view that specialisation and the division of labour always increase economic welfare."'],
+  },
+
+  // ─── SPEC GAP 1.1.6: Economic Systems ────────────────────────────────────
+  {
+    id: 't1_economic_systems',
+    theme: 'Theme 1',
+    papers: ['Paper 1', 'Paper 3'],
+    title: 'Free Market, Mixed & Command Economies',
+    examFrequency: 2,
+    paper3Weight: 2,
+    diagramIds: ['supply_demand'],
+    keyTerms: [
+      { term: 'Free market economy', definition: 'Resources allocated entirely through the price mechanism — no government intervention. Associated with Adam Smith ("invisible hand") and Friedrich Hayek.' },
+      { term: 'Command (planned) economy', definition: 'Government centrally allocates all resources — no private ownership or price mechanism. Associated with Karl Marx and central planning in the USSR.' },
+      { term: 'Mixed economy', definition: 'Combination of market and government allocation — private sector operates with price mechanism, but government provides public goods, regulates externalities and redistributes income.' },
+      { term: 'Adam Smith\'s "invisible hand"', definition: 'The idea that individuals pursuing self-interest in free markets inadvertently promote social welfare — market forces coordinate production without central direction.' },
+      { term: 'Hayek\'s price signal argument', definition: 'Prices communicate dispersed information that no central planner could gather — market prices are an irreplaceable coordination mechanism; planning inevitably leads to inefficiency.' },
+    ],
+    coreChain: 'Free market: private ownership → price mechanism allocates resources → profit motive drives efficiency → consumer sovereignty (demand signals what to produce) → BUT market failure (externalities, public goods, inequality) → case for government intervention → mixed economy: government corrects failures while preserving price mechanism incentives → command economy: eliminates market failure but loses price signal efficiency → chronic shortages, misallocation, lack of innovation (Soviet experience).',
+    evaluationPoints: [
+      'Hayek vs Keynes: Hayek argued government intervention distorts price signals and reduces efficiency; Keynes argued markets fail to clear (especially in recessions) and government must step in — both perspectives appear in Paper 3.',
+      'The mixed economy spectrum: all modern economies are mixed, but vary in degree — Scandinavian countries (high government intervention, ~50% GDP), USA (lower intervention, ~38% GDP). Neither is "pure".',
+      'Command economies historically failed due to: incentive problems (no profit motive for innovation), information problems (planners couldn\'t gather/process price signal information), and political corruption.',
+      'Free markets produce an efficient allocation only under strict conditions (perfect competition, no externalities, perfect information) — none of which hold in reality.',
+    ],
+    commonMistakes: [
+      'Saying command economies have "no prices" — they do have prices, but prices are set by the government not the market, so they don\'t function as signals.',
+      'Treating "free market" and "efficient" as synonyms — free markets fail in multiple ways (see market failure).',
+    ],
+    examTraps: ['Questions linking economic systems to specific thinkers: Adam Smith (free markets, invisible hand), Hayek (price signals, anti-planning), Marx (command, class struggle), Keynes (mixed economy, government intervention).'],
+    realWorldExamples: [
+      'USSR (1922-1991): command economy — central planning caused chronic shortages (bread queues), poor quality goods, and collapse.',
+      'China: transitioned from command to mixed economy post-1978 — rapid growth shows hybrid approach can work when market mechanisms are used selectively.',
+      'Sweden: high-tax mixed economy with strong welfare state but free market core — consistently high HDI scores.',
+    ],
+    howExaminersAskThis: [
+      '"Explain the key features of a free market economy."',
+      '"Assess the advantages and disadvantages of a command economy compared to a free market."',
+      '"Using the ideas of Adam Smith and Friedrich Hayek, explain the case for free market resource allocation."',
+    ],
+    synopticLinks: ['P3: Economic systems connect to government intervention debates throughout Themes 1-4 — the question "should government intervene?" underpins all policy analysis.'],
+    aStarApproach: 'Frame economic systems as a spectrum, not binary opposites. Use specific thinkers correctly. Evaluate free markets by referencing specific market failures (not generic "government should intervene"). Evaluate command economies using incentive theory and the information problem.',
+    likelyAngles: ['"Evaluate the view that a free market economy is always the most efficient way to allocate resources."'],
+  },
 ];

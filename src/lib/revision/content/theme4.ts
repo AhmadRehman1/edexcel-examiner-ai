@@ -222,6 +222,165 @@ export const THEME4_TOPICS: TopicRevision[] = [
     likelyAngles: ['"Evaluate the view that export-led growth is the most effective development strategy for emerging economies."'],
   },
 
+  // ─── SPEC GAP 4.1.5: Trading Blocs & WTO ────────────────────────────────
+  {
+    id: 't4_trading_blocs',
+    theme: 'Theme 4',
+    papers: ['Paper 2', 'Paper 3'],
+    title: 'Trading Blocs & the World Trade Organisation (WTO)',
+    examFrequency: 3,
+    paper3Weight: 3,
+    diagramIds: ['tariff'],
+    keyTerms: [
+      { term: 'Free Trade Area (FTA)', definition: 'Member countries remove tariffs between themselves but each sets its own tariffs with non-members (e.g. USMCA — US, Mexico, Canada).' },
+      { term: 'Customs Union', definition: 'FTA + a common external tariff (CET) on non-members. E.g. Mercosur. Members cannot independently set trade policy with outsiders.' },
+      { term: 'Common Market', definition: 'Customs union + free movement of factors (labour, capital) between members. The EU Single Market is an example.' },
+      { term: 'Monetary Union', definition: 'Common market + a single currency and shared monetary policy (e.g. the Eurozone). Requires strong convergence criteria (Maastricht: inflation <1.5% above average, debt <60% GDP).' },
+      { term: 'Trade creation', definition: 'Joining a trading bloc allows members to import from lower-cost member countries instead of producing domestically — increases efficiency and consumer welfare.' },
+      { term: 'Trade diversion', definition: 'Joining a trading bloc causes countries to switch from low-cost non-member suppliers (who face tariffs) to higher-cost member suppliers — reduces global efficiency.' },
+      { term: 'WTO', definition: 'World Trade Organisation — promotes trade liberalisation through multilateral negotiations, enforces trade rules, and provides dispute settlement mechanisms.' },
+    ],
+    coreChain: 'Countries form trading bloc → tariffs removed between members → trade creation: consumers switch to cheaper member country goods (welfare ↑) → BUT common external tariff on non-members → trade diversion: cheaper non-member goods now excluded → net welfare effect depends on trade creation vs trade diversion → WTO rules require most-favoured-nation (MFN) treatment but allow exceptions for regional agreements (GATT Article XXIV) → tension between regional blocs and global free trade.',
+    evaluationPoints: [
+      'Trade creation > trade diversion: welfare improves (likely if member countries have diverse, complementary economies). Trade diversion > trade creation: welfare falls (likely if the bloc\'s common external tariff is high).',
+      'Eurozone analysis: monetary union benefits (no exchange rate uncertainty, lower transaction costs) vs costs (loss of monetary policy independence, asymmetric shocks affect members differently — optimal currency area theory).',
+      'WTO vs regional blocs: WTO promotes non-discriminatory MFN trade; regional blocs discriminate against non-members. Rising regionalism may undermine multilateral trade liberalisation.',
+      'UK post-Brexit: left EU customs union → regained ability to set own trade policy → but lost frictionless access to EU single market → empirical evidence shows UK trade shifted but costs were substantial.',
+    ],
+    commonMistakes: [
+      'Confusing trade creation (efficiency gain) with trade diversion (efficiency loss) — and mixing up which is which.',
+      'Treating all trading blocs as the same — clearly distinguish FTA, customs union, common market, monetary union in terms of integration depth.',
+    ],
+    examTraps: ['The Eurozone is a monetary union, NOT just a customs union — it has free movement of people and capital (common market) plus a single currency. The UK was in the common market but NOT the eurozone.'],
+    realWorldExamples: [
+      'EU Single Market: 450m consumers, free movement of goods/services/capital/labour — largest trading bloc by GDP.',
+      'Eurozone crisis (2010-15): Greece, Ireland, Portugal couldn\'t devalue currency to restore competitiveness → required austerity instead — illustrates asymmetric shock problem in monetary unions.',
+      'CPTPP: UK joined the Comprehensive and Progressive Agreement for Trans-Pacific Partnership (2023) — post-Brexit trade bloc effort.',
+    ],
+    howExaminersAskThis: [
+      '"Explain the difference between a free trade area and a customs union."',
+      '"Assess the costs and benefits to a country of joining a monetary union."',
+      '"Evaluate the role of the WTO in promoting free trade."',
+    ],
+    synopticLinks: [
+      'P3: Trading blocs affect exchange rates, current account, AD, and economic growth — strong synoptic scope.',
+      'P3: Eurozone links monetary policy (Theme 2) to international economics — member states cannot use exchange rate or independent monetary policy to adjust.',
+    ],
+    aStarApproach: 'Use the trade creation/diversion framework to assess any trading bloc. For monetary union, apply optimal currency area theory (do members have similar economic cycles? Is labour mobile? Are there fiscal transfers?). Evaluate the WTO by referencing the failure of the Doha Round and the rise of bilateralism.',
+    likelyAngles: [
+      '"Evaluate the economic case for and against a country joining a monetary union."',
+      '"Assess the significance of trading blocs for the growth of international trade."',
+    ],
+  },
+
+  // ─── SPEC GAP 4.4: The Financial Sector ──────────────────────────────────
+  {
+    id: 't4_financial_sector',
+    theme: 'Theme 4',
+    papers: ['Paper 2', 'Paper 3'],
+    title: 'The Financial Sector — Role, Market Failure & Central Banks',
+    examFrequency: 3,
+    paper3Weight: 4,
+    diagramIds: ['ad_as'],
+    keyTerms: [
+      { term: 'Financial markets', definition: 'Markets that facilitate the buying and selling of financial assets (equities, bonds, currencies, derivatives). Enable saving, investment, risk management and price discovery.' },
+      { term: 'Moral hazard', definition: 'When having insurance (or a government guarantee) causes individuals/banks to take greater risks than they otherwise would — key cause of the 2008 financial crisis.' },
+      { term: 'Asymmetric information in finance', definition: 'Lenders know less about borrowers\' creditworthiness than borrowers do — leads to adverse selection (bad risks crowd out good risks) and moral hazard.' },
+      { term: 'Speculative bubble', definition: 'Asset prices rise far above fundamental value driven by expectations of further price rises — eventually bursts when prices correct (e.g. US housing 2003-08, dot-com 1995-2000).' },
+      { term: 'Lender of last resort', definition: 'A central bank\'s role of providing emergency liquidity to banks facing a run — prevents contagion but creates moral hazard (banks expect bailout → take more risk).' },
+      { term: 'Quantitative Easing (QE)', definition: 'Central bank creates money electronically to purchase financial assets (government bonds) → increases money supply → lowers long-term interest rates → stimulates investment and spending.' },
+    ],
+    coreChain: 'Financial sector channels savings to investment → enables economic growth → BUT asymmetric information: banks lend to high-risk borrowers (adverse selection) → moral hazard: banks take excessive risks knowing government will bail them out ("too big to fail") → speculative bubble forms in asset prices → bubble bursts → bank losses → credit crunch → banks stop lending → AD falls sharply → recession (2008 Great Recession model) → government/central bank intervene: bailouts, QE, lower interest rates.',
+    evaluationPoints: [
+      'Too-big-to-fail moral hazard: large banks know governments will bail them out → takes excessive risks → solution requires either breaking up large banks OR imposing strict capital requirements (Basel III/IV).',
+      'QE effectiveness: lowers long-term interest rates and raises asset prices → increases wealth (asset owners benefit, not workers) → may worsen inequality. Also limited by "pushing on a string" — if business confidence is low, cheap credit doesn\'t stimulate investment.',
+      'Financial globalisation: capital moves freely across borders → countries compete to attract FDI with low taxes/regulation → "race to the bottom" → financial regulation is undermined by regulatory arbitrage.',
+      'Central bank independence: prevents government using monetary policy for short-term electoral gain → credibility for inflation targeting → BUT democratic accountability question.',
+    ],
+    commonMistakes: [
+      'Confusing moral hazard (taking more risk because insured) with adverse selection (bad risks dominate because of information asymmetry) — they are different concepts.',
+      'Thinking QE "prints money" for consumers — QE creates bank reserves, not cash in people\'s pockets; it works through asset price channels.',
+    ],
+    examTraps: ['The 2008 financial crisis is a core case study: understand the chain from US subprime mortgages → securitisation → global contagion → UK recession. Examiners expect you to link this to market failure theory (asymmetric information, moral hazard, speculation).'],
+    realWorldExamples: [
+      '2008 Global Financial Crisis: US subprime mortgage bubble → Lehman Brothers collapse → global credit crunch → UK recession (GDP fell 6%) → Bank of England QE of £895bn.',
+      'Northern Rock (2007): first UK bank run in 150 years → Bank of England lender of last resort action → eventually nationalised.',
+      'Bank of England base rate: cut from 5.75% to 0.5% in 2009 — shows interaction of monetary policy and financial sector.',
+    ],
+    howExaminersAskThis: [
+      '"Explain two ways in which the financial sector can suffer from market failure."',
+      '"Assess the effectiveness of quantitative easing as a monetary policy tool."',
+      '"Evaluate the role of central banks in maintaining financial stability."',
+    ],
+    synopticLinks: [
+      'P3: Financial sector links monetary policy (Theme 2), external shocks (Theme 4), and economic growth — central to macroeconomic stability.',
+      'P3: 2008 crisis connects government failure (light-touch regulation), market failure (moral hazard), and fiscal/monetary policy responses.',
+    ],
+    aStarApproach: 'Analyse the financial sector through market failure theory: identify the specific failure (asymmetric information, moral hazard, externalities) and evaluate the appropriate policy response. For QE: draw the AD/AS impact, evaluate who benefits (asset owners vs workers) and assess whether it creates future instability.',
+    likelyAngles: [
+      '"Evaluate the view that the 2008 financial crisis was caused by government failure rather than market failure."',
+      '"Assess the role of a central bank in managing an economy."',
+    ],
+  },
+
+  // ─── SPEC GAP 4.5: Public Sector Finances ────────────────────────────────
+  {
+    id: 't4_public_finances',
+    theme: 'Theme 4',
+    papers: ['Paper 2', 'Paper 3'],
+    title: 'Public Expenditure, Taxation & Public Sector Finances',
+    examFrequency: 4,
+    paper3Weight: 4,
+    diagramIds: ['ad_as'],
+    keyTerms: [
+      { term: 'Progressive tax', definition: 'Tax where the average rate rises with income — higher earners pay a larger % of income. Reduces inequality. Example: UK income tax (20%, 40%, 45% bands).' },
+      { term: 'Regressive tax', definition: 'Tax where the average rate falls with income — lower earners pay a larger % of income. Example: VAT (same % but higher burden on low-income households).' },
+      { term: 'Proportional tax', definition: 'Tax where average rate stays constant at all income levels — sometimes called a "flat tax".' },
+      { term: 'Laffer Curve', definition: 'Shows the relationship between tax rate and tax revenue. At 0% and 100% tax rates, revenue is zero. There is an optimal tax rate that maximises revenue — above it, higher rates reduce incentives and tax revenue falls.' },
+      { term: 'Fiscal (budget) deficit', definition: 'When government spending (G) exceeds tax revenue (T) in a given year: G > T. Adds to the national debt. Automatic stabilisers widen deficit in recessions.' },
+      { term: 'National debt', definition: 'The cumulative total of all past government borrowing that has not been repaid. UK national debt ≈ 100% of GDP (2024). Distinct from annual deficit.' },
+      { term: 'Automatic stabilisers', definition: 'Fiscal mechanisms that automatically increase spending and reduce taxes in a recession without policy changes: unemployment benefit rises, income tax revenue falls — smooth the business cycle.' },
+      { term: 'Structural vs cyclical deficit', definition: 'Cyclical deficit: caused by economic downturn (disappears when growth returns). Structural deficit: exists even at full employment — requires spending cuts or tax rises to eliminate.' },
+    ],
+    coreChain: 'Government collects taxes (direct + indirect) → finances public expenditure (capital, current, transfer payments) → if G > T: fiscal deficit → government borrows (issues gilts) → adds to national debt → debt interest payments crowd out other spending → higher future taxes needed → BUT: if economy in recession, contractionary fiscal policy (cut G, raise T) worsens recession (multiplier in reverse) → Keynesian argument: tolerate deficit to support AD → supply-side argument: fiscal consolidation restores confidence and lowers borrowing costs → empirical debate unresolved.',
+    evaluationPoints: [
+      'Laffer Curve: the theoretically optimal tax rate is unknown — the curve is often used politically to justify tax cuts. Empirical evidence (Kansas experiment, UK top rate cut 50%→45%) shows complex effects.',
+      'Progressive vs regressive taxation trade-off: progressive taxes reduce inequality but may reduce incentive to work, save and invest — supply-side economists prefer flatter taxes; Keynesians prefer progressive taxes (higher MPC for lower-income households means more stimulus).',
+      'Debt sustainability: key question is not debt level but debt/GDP ratio and interest rate vs growth rate (r vs g). If growth rate > interest rate on debt, debt is self-sustaining without austerity.',
+      'Automatic stabilisers vs discretionary fiscal policy: automatic stabilisers are faster, avoid political delays, self-reversing — but may be insufficient in deep recessions where discretionary action is also needed.',
+      'Crowding out: government borrowing may raise interest rates → reduce private investment → offsets fiscal stimulus — extent depends on whether economy is at full capacity.',
+    ],
+    commonMistakes: [
+      'Confusing the fiscal DEFICIT (annual shortfall: G > T) with the national DEBT (cumulative total) — you can have a falling deficit while the debt still rises (as long as deficit > 0).',
+      'Saying the Laffer Curve proves tax cuts always increase revenue — this is only true if you\'re above the optimal rate, which is unknown.',
+    ],
+    examTraps: [
+      'Structural vs cyclical deficit: if an examiner asks about "eliminating the deficit," clarify which type — cyclical deficit disappears automatically in recovery; structural deficit requires deliberate policy.',
+      'The UK ran a structural deficit for most of 2000-2019 — automatic stabilisers explain cyclical swings, but underlying structural imbalance required fiscal consolidation.',
+    ],
+    realWorldExamples: [
+      'UK austerity (2010-19): government cut spending by £42bn to reduce structural deficit → GDP growth averaged 1.8% (below pre-crisis 2.5%) → IMF revised multiplier estimates upward.',
+      'COVID-19 fiscal response: UK deficit reached £320bn (15% of GDP) in 2020-21 → national debt rose to 100% of GDP → government justified by Keynesian stimulus logic.',
+      'Kansas tax cuts (2012): large income tax cuts based on Laffer Curve reasoning → tax revenue fell sharply → state faced severe budget crisis → policy reversed in 2017.',
+    ],
+    howExaminersAskThis: [
+      '"Distinguish between a fiscal deficit and the national debt."',
+      '"Using the Laffer Curve, assess the impact of a cut in the top rate of income tax on government revenue."',
+      '"Evaluate the significance of the size of the national debt for the macroeconomy."',
+      '"Assess the use of automatic stabilisers as a means of managing the trade cycle."',
+    ],
+    synopticLinks: [
+      'P3: Public finances connect fiscal policy (Theme 2) to global macroeconomic management — government spending, taxation and debt are central to any macro policy evaluation.',
+      'P3: Fiscal deficit → government borrowing → gilt yields → private investment (crowding out) → AD/AS effects — full macro chain.',
+    ],
+    aStarApproach: 'Distinguish structural from cyclical deficit immediately. Evaluate fiscal consolidation using the multiplier: if multiplier > 1, cuts reduce GDP by more than they save — the IMF lesson from austerity. Use the r vs g framework (Blanchard) to argue that if growth rate exceeds interest rate, debt is manageable without austerity. Always specify time horizon (SR vs LR effects of fiscal policy differ).',
+    likelyAngles: [
+      '"Evaluate the economic case for and against reducing a government\'s fiscal deficit through spending cuts."',
+      '"Assess the significance of a large national debt for the performance of an economy."',
+      '"Evaluate the effectiveness of fiscal policy as a means of achieving macroeconomic objectives."',
+    ],
+  },
+
   // ─── SPEC GAP: Terms of Trade ─────────────────────────────────────────────
   {
     id: 't4_terms_of_trade',
