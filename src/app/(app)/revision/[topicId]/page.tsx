@@ -1,5 +1,5 @@
 'use client';
-import { use, useState, useEffect } from 'react';
+import React, { use, useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
   BookMarked, Activity, Target, AlertTriangle, Zap, Brain,
@@ -12,181 +12,174 @@ import type { DiagramId, ConfidenceRating } from '@/lib/revision/types';
 
 type Tab = 'notes' | 'diagrams' | 'eval' | 'astar' | 'traps';
 
-const CONFIDENCE_NEXT: Record<ConfidenceRating, ConfidenceRating> = {
+const CONF_NEXT: Record<ConfidenceRating, ConfidenceRating> = {
   unrated: 'red', red: 'amber', amber: 'green', green: 'unrated',
 };
-const CONFIDENCE_STYLE: Record<ConfidenceRating, string> = {
-  unrated: 'border-zinc-800 text-zinc-500',
-  red:     'border-red-500 text-red-400 bg-red-500/10',
-  amber:   'border-amber-500 text-amber-400 bg-amber-500/10',
-  green:   'border-emerald-500 text-emerald-400 bg-emerald-500/10',
+
+const CONF_STYLE: Record<ConfidenceRating, React.CSSProperties> = {
+  unrated: { background: '#f8fafc', color: '#64748b',  border: '1.5px solid #e2e8f0' },
+  red:     { background: '#fef2f2', color: '#dc2626',  border: '1.5px solid #fecaca' },
+  amber:   { background: '#fffbeb', color: '#d97706',  border: '1.5px solid #fde68a' },
+  green:   { background: '#f0fdf4', color: '#059669',  border: '1.5px solid #a7f3d0' },
 };
-const CONFIDENCE_LABEL: Record<ConfidenceRating, string> = {
-  unrated: 'Rate confidence', red: "Don't know", amber: 'Partial', green: 'Exam ready',
+
+const CONF_LABEL: Record<ConfidenceRating, string> = {
+  unrated: 'Rate confidence', red: "Don't know", amber: 'Needs work', green: 'Exam ready',
 };
 
 export default function TopicPage({ params }: { params: Promise<{ topicId: string }> }) {
   const { topicId } = use(params);
   const topic = TOPICS_BY_ID[topicId];
 
-  const [tab, setTab] = useState<Tab>('notes');
+  const [tab,        setTab]        = useState<Tab>('notes');
   const [confidence, setConfidence] = useState<ConfidenceRating>('unrated');
-  const [saving, setSaving] = useState(false);
+  const [saving,     setSaving]     = useState(false);
 
   useEffect(() => {
     fetch('/api/tracker')
       .then(r => r.json())
       .then(d => {
-        const rating = d.ratings?.find((r: { topic_id: string; confidence: ConfidenceRating }) => r.topic_id === topicId);
-        if (rating) setConfidence(rating.confidence);
+        const r = d.ratings?.find((x: { topic_id: string; confidence: ConfidenceRating }) => x.topic_id === topicId);
+        if (r) setConfidence(r.confidence);
       });
   }, [topicId]);
 
   const cycleConfidence = async () => {
-    const next = CONFIDENCE_NEXT[confidence];
+    const next = CONF_NEXT[confidence];
     setSaving(true);
     setConfidence(next);
     await fetch('/api/tracker', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ topicId, confidence: next }),
     });
     setSaving(false);
   };
 
-  if (!topic) {
-    return (
-      <div className="text-center py-20">
-        <div className="font-serif text-2xl text-zinc-400 mb-4">Topic not found</div>
-        <Link href="/revision" className="text-amber-400 text-sm font-mono">← Back to revision</Link>
-      </div>
-    );
-  }
+  if (!topic) return (
+    <div style={{ textAlign: 'center', padding: '80px 0' }}>
+      <div style={{ fontSize: 18, fontWeight: 600, color: '#111827', marginBottom: 12 }}>Topic not found</div>
+      <Link href="/revision" style={{ fontSize: 13, color: '#2563eb', textDecoration: 'none' }}>← Back to Revision</Link>
+    </div>
+  );
 
-  const freqStars = Array.from({ length: 5 }, (_, i) => i < topic.examFrequency);
+  const TABS = [
+    { id: 'notes'    as Tab, label: 'Revision Notes',   icon: BookMarked   },
+    { id: 'diagrams' as Tab, label: 'Diagrams',         icon: Activity     },
+    { id: 'eval'     as Tab, label: 'Evaluation',       icon: Target       },
+    { id: 'astar'    as Tab, label: 'A* Approach',      icon: Zap          },
+    { id: 'traps'    as Tab, label: 'Exam Traps',       icon: AlertTriangle},
+  ];
 
   return (
-    <div className="space-y-6 max-w-4xl">
-      {/* BACK + BREADCRUMB */}
-      <div className="flex items-center gap-3">
-        <Link href="/revision" className="text-zinc-500 hover:text-amber-400 transition-colors flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider">
-          <ChevronLeft size={12}/> Revision
+    <div style={{ maxWidth: 860 }}>
+
+      {/* Breadcrumb */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 20 }}>
+        <Link href="/revision" style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: '#64748b', textDecoration: 'none' }}>
+          <ChevronLeft size={13} /> Revision
         </Link>
-        <span className="text-zinc-800">/</span>
-        <span className="text-[11px] font-mono text-zinc-600">{topic.theme}</span>
+        <span style={{ color: '#d1d5db' }}>/</span>
+        <span style={{ fontSize: 12, color: '#94a3b8' }}>{topic.theme}</span>
       </div>
 
-      {/* HEADER */}
-      <div className="border border-zinc-900 bg-zinc-950/40 p-6">
-        <div className="flex items-start justify-between gap-4">
+      {/* Topic header card */}
+      <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, padding: '24px 28px', marginBottom: 20 }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 20 }}>
           <div>
-            <div className="flex items-center gap-2 mb-2 flex-wrap">
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
               <Pill tone="zinc">{topic.theme}</Pill>
               {topic.papers.map(p => <Pill key={p} tone="zinc">{p}</Pill>)}
               {topic.id === 't3_monopsony' && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider border border-red-500/50 text-red-400 bg-red-500/10 animate-pulse">
-                  ⚡ Predicted 2025/26
-                </span>
+                <Pill tone="red">⚡ Predicted 2025/26</Pill>
               )}
             </div>
-            <h1 className="font-serif text-4xl mb-3">{topic.title}</h1>
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-1">
-                {freqStars.map((filled, i) => (
-                  <Star key={i} size={12} className={filled ? 'text-amber-400 fill-amber-400' : 'text-zinc-700'} />
+            <h1 style={{ fontFamily: "'Fraunces', Georgia, serif", fontSize: 30, fontWeight: 400, color: '#111827', marginBottom: 14, lineHeight: 1.2 }}>
+              {topic.title}
+            </h1>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                {Array.from({ length: 5 }, (_, i) => (
+                  <Star key={i} size={13} style={{ color: i < topic.examFrequency ? '#f59e0b' : '#e2e8f0', fill: i < topic.examFrequency ? '#f59e0b' : '#e2e8f0' }} />
                 ))}
-                <span className="text-[10px] font-mono text-zinc-500 ml-1">Exam frequency</span>
+                <span style={{ fontSize: 11, color: '#94a3b8', marginLeft: 4 }}>Exam frequency</span>
               </div>
               {topic.paper3Weight >= 4 && (
-                <div className="text-[10px] font-mono text-amber-500">★ Paper 3 essential</div>
+                <span style={{ fontSize: 11, fontWeight: 600, color: '#7c3aed' }}>★ Paper 3 essential</span>
               )}
             </div>
           </div>
 
           {/* Confidence button */}
-          <button
-            onClick={cycleConfidence}
-            disabled={saving}
-            className={`px-4 py-2.5 text-[11px] font-mono uppercase tracking-wider border transition-colors flex-shrink-0 ${CONFIDENCE_STYLE[confidence]}`}
-          >
-            {saving ? 'Saving…' : CONFIDENCE_LABEL[confidence]}
+          <button onClick={cycleConfidence} disabled={saving}
+            style={{ padding: '9px 18px', borderRadius: 8, fontSize: 12.5, fontWeight: 600, cursor: 'pointer', flexShrink: 0, fontFamily: 'inherit', transition: 'all 0.15s', ...CONF_STYLE[confidence] }}>
+            {saving ? 'Saving…' : CONF_LABEL[confidence]}
           </button>
         </div>
       </div>
 
-      {/* TABS */}
-      <div className="flex flex-wrap border-b border-zinc-900">
-        {([
-          ['notes',    'Revision Notes',     BookMarked],
-          ['diagrams', 'Diagrams',           Activity],
-          ['eval',     'Evaluation Points',  Target],
-          ['astar',    'A* Approach',        Zap],
-          ['traps',    'Exam Traps',         AlertTriangle],
-        ] as const).map(([id, label, Icon]) => (
+      {/* Tabs */}
+      <div style={{ display: 'flex', gap: 4, marginBottom: 20, flexWrap: 'wrap' }}>
+        {TABS.map(({ id, label, icon: Icon }) => (
           <button key={id} onClick={() => setTab(id)}
-            className={`px-4 py-3 text-[11px] font-mono uppercase tracking-wider flex items-center gap-2 border-b transition-colors ${
-              tab === id ? 'text-amber-400 border-amber-500' : 'text-zinc-500 hover:text-zinc-200 border-transparent'
-            }`}
-          >
-            <Icon size={11}/> {label}
+            style={{
+              display: 'flex', alignItems: 'center', gap: 6,
+              padding: '8px 16px', borderRadius: 8, cursor: 'pointer', fontSize: 13,
+              fontWeight: tab === id ? 600 : 400, fontFamily: 'inherit', transition: 'all 0.12s',
+              background: tab === id ? '#1e3a5f' : '#fff',
+              color:      tab === id ? '#fff'    : '#64748b',
+              border:     tab === id ? '1px solid transparent' : '1px solid #e2e8f0',
+              boxShadow:  tab === id ? '0 1px 4px rgba(30,58,95,0.25)' : 'none',
+            }}>
+            <Icon size={13} /> {label}
           </button>
         ))}
       </div>
 
-      {/* TAB: NOTES */}
+      {/* ── NOTES ─────────────────────────────────────────────────────────── */}
       {tab === 'notes' && (
-        <div className="space-y-5">
-          {/* Key Definitions */}
-          <Section title="Key Definitions" icon={BookMarked} tone="amber">
-            <div className="space-y-3">
-              {topic.keyTerms.map((t, i) => (
-                <div key={i} className="border-l-2 border-amber-500/40 pl-4">
-                  <div className="text-sm font-mono text-amber-400 mb-0.5">{t.term}</div>
-                  <div className="text-sm text-zinc-300 leading-relaxed">{t.definition}</div>
-                </div>
-              ))}
-            </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <Section title="Key Definitions" icon={BookMarked} accent="#d97706">
+            {topic.keyTerms.map((t, i) => (
+              <div key={i} style={{ borderLeft: '3px solid #fde68a', paddingLeft: 14, marginBottom: 12 }}>
+                <div style={{ fontSize: 12.5, fontWeight: 700, color: '#d97706', marginBottom: 3 }}>{t.term}</div>
+                <div style={{ fontSize: 13.5, color: '#374151', lineHeight: 1.6 }}>{t.definition}</div>
+              </div>
+            ))}
           </Section>
 
-          {/* Core Analysis Chain */}
-          <Section title="Core Analysis Chain" icon={Activity} tone="blue">
-            <div className="font-mono text-sm text-zinc-200 leading-relaxed whitespace-pre-wrap bg-blue-500/5 border border-blue-500/20 p-4">
+          <Section title="Core Analysis Chain" icon={Activity} accent="#2563eb">
+            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12.5, color: '#1e3a5f', lineHeight: 1.7, background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 8, padding: '14px 16px', whiteSpace: 'pre-wrap' }}>
               {topic.coreChain}
             </div>
-            <div className="mt-3 text-[10px] font-mono text-zinc-600 uppercase tracking-wider">
-              This is the chain examiners need to see in full to award L3/L4.
-            </div>
+            <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 8 }}>This is the chain examiners need to see in full for Level 3/4.</div>
           </Section>
 
-          {/* Real-world examples */}
-          <Section title="Real-World Examples" icon={Globe} tone="emerald">
-            <ul className="space-y-2">
+          <Section title="Real-World Examples" icon={Globe} accent="#059669">
+            <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
               {topic.realWorldExamples.map((e, i) => (
-                <li key={i} className="flex gap-3 text-sm text-zinc-300 leading-relaxed">
-                  <ArrowRight size={14} className="text-emerald-400 flex-shrink-0 mt-0.5"/>
+                <li key={i} style={{ display: 'flex', gap: 10, fontSize: 13.5, color: '#374151', lineHeight: 1.55 }}>
+                  <ArrowRight size={14} style={{ color: '#059669', flexShrink: 0, marginTop: 2 }} />
                   <span>{e}</span>
                 </li>
               ))}
             </ul>
           </Section>
 
-          {/* How examiners ask this */}
-          <Section title="How Examiners Ask This" icon={Brain} tone="zinc">
-            <ul className="space-y-2">
+          <Section title="How Examiners Ask This" icon={Brain} accent="#64748b">
+            <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
               {topic.howExaminersAskThis.map((q, i) => (
-                <li key={i} className="text-sm text-zinc-400 italic font-serif leading-relaxed border-l-2 border-zinc-700 pl-3">
+                <li key={i} style={{ fontFamily: "'Fraunces', Georgia, serif", fontSize: 14, color: '#374151', fontStyle: 'italic', borderLeft: '3px solid #e2e8f0', paddingLeft: 12, lineHeight: 1.55 }}>
                   "{q}"
                 </li>
               ))}
             </ul>
           </Section>
 
-          {/* Likely 25-marker angles */}
           {topic.likelyAngles.length > 0 && (
-            <Section title="Likely 25-Marker Questions" icon={Star} tone="amber">
-              <ul className="space-y-2">
+            <Section title="Likely 25-Marker Questions" icon={Star} accent="#d97706">
+              <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {topic.likelyAngles.map((a, i) => (
-                  <li key={i} className="text-sm text-zinc-300 leading-relaxed border-l-2 border-amber-500/50 pl-3 italic font-serif">
+                  <li key={i} style={{ fontFamily: "'Fraunces', Georgia, serif", fontSize: 14, color: '#374151', fontStyle: 'italic', borderLeft: '3px solid #fde68a', paddingLeft: 12, lineHeight: 1.55 }}>
                     "{a}"
                   </li>
                 ))}
@@ -196,46 +189,79 @@ export default function TopicPage({ params }: { params: Promise<{ topicId: strin
         </div>
       )}
 
-      {/* TAB: DIAGRAMS */}
+      {/* ── DIAGRAMS ──────────────────────────────────────────────────────── */}
       {tab === 'diagrams' && (
-        <div className="space-y-6">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {topic.diagramIds.length === 0 ? (
-            <div className="border border-zinc-900 p-8 text-center text-zinc-500 font-mono text-sm">
+            <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, padding: '48px 24px', textAlign: 'center', color: '#94a3b8', fontSize: 14 }}>
               No diagrams required for this topic.
             </div>
-          ) : (
-            topic.diagramIds.map((id: DiagramId) => (
-              <div key={id} className="border border-zinc-900 bg-zinc-950/30 p-4">
-                <div className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 mb-3">{id.replace(/_/g, ' ')}</div>
+          ) : topic.diagramIds.map((id: DiagramId) => (
+            <div key={id} style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, overflow: 'hidden' }}>
+              <div style={{ padding: '12px 20px', borderBottom: '1px solid #f1f5f9', fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#94a3b8' }}>
+                {id.replace(/_/g, ' ')}
+              </div>
+              <div style={{ padding: '20px' }}>
                 <DiagramRenderer id={id} />
               </div>
-            ))
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* ── EVALUATION ────────────────────────────────────────────────────── */}
+      {tab === 'eval' && (
+        <div>
+          <div style={{ background: '#f0fdf4', border: '1px solid #a7f3d0', borderRadius: 10, padding: '12px 18px', marginBottom: 16, fontSize: 13, color: '#065f46', lineHeight: 1.55 }}>
+            These are the evaluation dimensions examiners credit. Generic "however" statements are penalised at Level 1. Use these specifically.
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {topic.evaluationPoints.map((p, i) => (
+              <div key={i} style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 10, padding: '16px 20px', display: 'flex', gap: 14 }}>
+                <div style={{ width: 28, height: 28, background: '#f0fdf4', border: '1px solid #a7f3d0', borderRadius: 7, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <span style={{ fontSize: 12, fontWeight: 700, color: '#059669' }}>{i + 1}</span>
+                </div>
+                <div style={{ fontSize: 13.5, color: '#374151', lineHeight: 1.65 }}>{p}</div>
+              </div>
+            ))}
+          </div>
+
+          {topic.synopticLinks.length > 0 && (
+            <div style={{ marginTop: 20 }}>
+              <Section title="Paper 3 Synoptic Links" icon={Brain} accent="#d97706">
+                <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  {topic.synopticLinks.map((l, i) => (
+                    <li key={i} style={{ display: 'flex', gap: 10, fontSize: 13.5, color: '#374151', lineHeight: 1.55 }}>
+                      <span style={{ fontSize: 10.5, fontWeight: 700, color: '#d97706', flexShrink: 0, marginTop: 2, background: '#fffbeb', border: '1px solid #fde68a', borderRadius: 4, padding: '1px 6px' }}>P3</span>
+                      <span>{l}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Section>
+            </div>
           )}
         </div>
       )}
 
-      {/* TAB: EVALUATION */}
-      {tab === 'eval' && (
-        <div className="space-y-4">
-          <div className="border-l-2 border-green-500 bg-green-500/5 px-5 py-3 text-xs text-zinc-400">
-            These are the evaluation dimensions examiners credit. Generic "however" statements are penalised. Use these specifically.
-          </div>
-          {topic.evaluationPoints.map((p, i) => (
-            <div key={i} className="border border-zinc-900 bg-zinc-950/30 p-5 flex gap-4">
-              <div className="w-7 h-7 bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center flex-shrink-0">
-                <span className="font-mono text-xs text-emerald-400">{i + 1}</span>
-              </div>
-              <div className="text-sm text-zinc-200 leading-relaxed">{p}</div>
+      {/* ── A* APPROACH ───────────────────────────────────────────────────── */}
+      {tab === 'astar' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ background: '#faf5ff', border: '1px solid #e9d5ff', borderRadius: 12, padding: '24px 28px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
+              <Zap size={15} style={{ color: '#7c3aed' }} />
+              <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#7c3aed' }}>
+                What A* Students Do Differently
+              </span>
             </div>
-          ))}
+            <div style={{ fontSize: 13.5, color: '#374151', lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>{topic.aStarApproach}</div>
+          </div>
 
-          {/* Synoptic links for Paper 3 */}
           {topic.synopticLinks.length > 0 && (
-            <Section title="Paper 3 Synoptic Links" icon={Brain} tone="amber">
-              <ul className="space-y-2">
+            <Section title="Synoptic Integration (Paper 3)" icon={Brain} accent="#d97706">
+              <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {topic.synopticLinks.map((l, i) => (
-                  <li key={i} className="text-sm text-zinc-300 leading-relaxed flex gap-3">
-                    <span className="text-amber-500 font-mono text-xs flex-shrink-0 mt-0.5">P3</span>
+                  <li key={i} style={{ display: 'flex', gap: 10, fontSize: 13.5, color: '#374151', lineHeight: 1.55 }}>
+                    <ArrowRight size={14} style={{ color: '#d97706', flexShrink: 0, marginTop: 2 }} />
                     <span>{l}</span>
                   </li>
                 ))}
@@ -245,50 +271,25 @@ export default function TopicPage({ params }: { params: Promise<{ topicId: strin
         </div>
       )}
 
-      {/* TAB: A* APPROACH */}
-      {tab === 'astar' && (
-        <div className="space-y-5">
-          <div className="border border-amber-500/30 bg-gradient-to-br from-amber-500/5 to-transparent p-6">
-            <div className="flex items-center gap-2 mb-3">
-              <Zap size={14} className="text-amber-400"/>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400">What A* Students Do Differently</span>
-            </div>
-            <div className="text-sm text-zinc-200 leading-relaxed whitespace-pre-wrap">{topic.aStarApproach}</div>
-          </div>
-
-          {/* Chains and synoptic */}
-          <Section title="Synoptic Integration (Paper 3)" icon={Brain} tone="amber">
-            <ul className="space-y-3">
-              {topic.synopticLinks.map((l, i) => (
-                <li key={i} className="flex gap-3 text-sm text-zinc-300 leading-relaxed">
-                  <ArrowRight size={14} className="text-amber-400 flex-shrink-0 mt-0.5"/>
-                  <span>{l}</span>
-                </li>
-              ))}
-            </ul>
-          </Section>
-        </div>
-      )}
-
-      {/* TAB: EXAM TRAPS */}
+      {/* ── EXAM TRAPS ────────────────────────────────────────────────────── */}
       {tab === 'traps' && (
-        <div className="space-y-5">
-          <Section title="Exam Traps — What Students Get Wrong" icon={XCircle} tone="red">
-            <ul className="space-y-3">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <Section title="Exam Traps — What Students Get Wrong" icon={XCircle} accent="#dc2626">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {topic.examTraps.map((t, i) => (
-                <li key={i} className="border border-red-900/30 bg-red-950/10 p-4 text-sm text-zinc-300 leading-relaxed flex gap-3">
-                  <AlertTriangle size={14} className="text-red-400 flex-shrink-0 mt-0.5"/>
+                <div key={i} style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 8, padding: '12px 16px', display: 'flex', gap: 10, fontSize: 13.5, color: '#374151', lineHeight: 1.55 }}>
+                  <AlertTriangle size={14} style={{ color: '#dc2626', flexShrink: 0, marginTop: 2 }} />
                   <span>{t}</span>
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
           </Section>
 
-          <Section title="Common Mistakes (AO1/AO2)" icon={XCircle} tone="red">
-            <ul className="space-y-2">
+          <Section title="Common Mistakes (AO1/AO2)" icon={XCircle} accent="#dc2626">
+            <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
               {topic.commonMistakes.map((m, i) => (
-                <li key={i} className="flex gap-3 text-sm text-zinc-300 leading-relaxed">
-                  <XCircle size={14} className="text-red-400 flex-shrink-0 mt-0.5"/>
+                <li key={i} style={{ display: 'flex', gap: 10, fontSize: 13.5, color: '#374151', lineHeight: 1.55 }}>
+                  <XCircle size={14} style={{ color: '#dc2626', flexShrink: 0, marginTop: 2 }} />
                   <span>{m}</span>
                 </li>
               ))}
@@ -300,26 +301,22 @@ export default function TopicPage({ params }: { params: Promise<{ topicId: strin
   );
 }
 
-// ─── Section helper ───────────────────────────────────────────────────────────
+/* ── Section card helper ─────────────────────────────────────────────────── */
 function Section({
-  title, icon: Icon, tone, children,
+  title, icon: Icon, accent, children,
 }: {
   title: string;
-  icon: React.ComponentType<{ size?: number; className?: string }>;
-  tone: 'amber' | 'blue' | 'emerald' | 'red' | 'zinc';
+  icon: React.ComponentType<{ size?: number; style?: React.CSSProperties }>;
+  accent: string;
   children: React.ReactNode;
 }) {
-  const colors = {
-    amber:   'text-amber-400',
-    blue:    'text-blue-400',
-    emerald: 'text-emerald-400',
-    red:     'text-red-400',
-    zinc:    'text-zinc-400',
-  };
   return (
-    <div className="border border-zinc-900 bg-zinc-950/30 p-5">
-      <div className={`flex items-center gap-2 mb-3 text-[10px] font-mono uppercase tracking-widest ${colors[tone]}`}>
-        <Icon size={12}/> {title}
+    <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, padding: '18px 22px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 14 }}>
+        <Icon size={13} style={{ color: accent }} />
+        <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: accent }}>
+          {title}
+        </span>
       </div>
       {children}
     </div>
