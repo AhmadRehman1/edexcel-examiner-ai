@@ -427,4 +427,162 @@ Empirical evidence (UK 2016-2024): NLW raised from £7.20 to £11.44 → employm
     aStarApproach: 'Link discrimination to market failure (imperfect information, monopsony), evaluate whether market forces or legislation is more effective at reducing the gap.',
     likelyAngles: ['"Assess the view that labour market discrimination is a form of market failure requiring government intervention."'],
   },
+
+  // ─── SPEC GAP: Business Objectives ───────────────────────────────────────
+  {
+    id: 't3_business_objectives',
+    theme: 'Theme 3',
+    papers: ['Paper 1', 'Paper 3'],
+    title: 'Business Objectives & the Principal-Agent Problem',
+    examFrequency: 3,
+    paper3Weight: 3,
+    diagramIds: ['cost_curves'],
+    keyTerms: [
+      { term: 'Profit maximisation', definition: 'Producing at the output where MR = MC — maximises the difference between total revenue and total costs. Traditional assumption for firm behaviour.' },
+      { term: 'Revenue maximisation', definition: 'Producing at the output where MR = 0 (total revenue is maximised). Output is higher and price lower than profit-maximising level.' },
+      { term: 'Sales volume maximisation', definition: 'Producing the maximum output subject to making at least normal profit (AR ≥ AC). Output higher than revenue max; price lower.' },
+      { term: 'Satisficing', definition: 'Setting a target acceptable level of profit (rather than maximum) — firms may be content with "good enough" returns while pursuing other goals.' },
+      { term: 'Divorce of ownership and control', definition: 'In large companies, shareholders (principals) own the firm but managers (agents) run it — their objectives may diverge, creating a principal-agent problem.' },
+      { term: 'Principal-agent problem', definition: 'When the agent (manager) acts in their own interest rather than the principal\'s (shareholder\'s) interest — e.g. managers pursuing growth to raise their status.' },
+    ],
+    coreChain: 'Firm\'s objective → determines output and pricing decision: Profit max: MR = MC → Revenue max: MR = 0 → Sales max: AR = AC → Satisficing: target profit → in competitive markets, long-run forces push all firms toward normal profit regardless of stated objective → in markets with barriers to entry, managers have discretion to pursue non-profit goals → principal-agent problem = shareholders lose.',
+    evaluationPoints: [
+      'In perfectly competitive markets, profit maximisation is enforced by competition: firms that don\'t maximise profit are competed out. Manager discretion only matters in firms with market power.',
+      'Short vs long run: a firm may sacrifice short-run profit (e.g. penetration pricing, R&D investment) to maximise long-run profit — this LOOKS like non-profit maximisation but isn\'t.',
+      'Executive pay packages (bonuses tied to share price) are designed to align manager incentives with shareholder profit-maximisation — but can create short-termism.',
+      'CSR (Corporate Social Responsibility) may appear to sacrifice profit but can increase long-run profit through brand value, employee retention, and avoiding regulation.',
+      'Behavioural economics challenges the rational profit-maximising firm: managers are subject to bounded rationality, cognitive biases, and social pressures — satisficing may be the norm.',
+    ],
+    commonMistakes: [
+      'Confusing revenue maximisation (MR = 0) with profit maximisation (MR = MC) — they give different outputs and prices.',
+      'Assuming all firms profit-maximise — in practice, many large firms pursue multiple objectives.',
+    ],
+    examTraps: [
+      'Revenue maximisation produces MORE output at a LOWER price than profit maximisation — draw both on the same diagram to show this.',
+      'Satisficing is NOT the same as earning normal profit — satisficers choose a target that may be above or below normal profit.',
+    ],
+    realWorldExamples: [
+      'Amazon: prioritised revenue growth and market share over profit for years — classic sales volume/growth maximisation strategy that proved highly profitable long-run.',
+      'Short-termism in UK banking: bank managers incentivised by annual bonuses pursued risky lending → 2008 financial crisis → shareholder and societal losses (principal-agent failure).',
+    ],
+    howExaminersAskThis: [
+      '"Explain why managers of a large corporation might not always act in the best interests of shareholders."',
+      '"Using diagrams, distinguish between the output and price of a profit-maximising and a revenue-maximising firm."',
+      '"Assess the significance of the principal-agent problem for firm behaviour."',
+    ],
+    synopticLinks: [
+      'P3: Divorce of ownership applies to nationalised industries too — public sector managers may pursue objectives (empire building, job security) that differ from social welfare maximisation.',
+      'P3: Business objectives affect market structure outcomes — growth-maximising firms are more likely to pursue mergers, affecting competition.',
+    ],
+    aStarApproach: 'Draw a single diagram showing MR = MC (profit max), MR = 0 (revenue max), and AR = AC (sales max) — three different output levels from the same cost/revenue curves. Then evaluate: which objective is most likely given the market structure and ownership type? Use principal-agent theory to explain divergence.',
+    likelyAngles: [
+      '"Assess the view that firms always aim to maximise profit."',
+      '"Evaluate the impact of the principal-agent problem on firm behaviour and economic efficiency."',
+    ],
+  },
+
+  // ─── SPEC GAP: Monopolistic Competition ──────────────────────────────────
+  {
+    id: 't3_monopolistic_competition',
+    theme: 'Theme 3',
+    papers: ['Paper 1', 'Paper 3'],
+    title: 'Monopolistic Competition',
+    examFrequency: 3,
+    paper3Weight: 2,
+    diagramIds: ['monopoly'],
+    keyTerms: [
+      { term: 'Monopolistic competition', definition: 'A market structure with many firms selling differentiated products, low barriers to entry and exit, and some pricing power for each firm over its own brand.' },
+      { term: 'Product differentiation', definition: 'The process of making a product different from rivals through quality, branding, packaging, after-sales service or other non-price factors.' },
+      { term: 'Short-run equilibrium', definition: 'Like a monopoly: downward-sloping demand curve, MR below AR, profit-maximising at MR = MC — supernormal profit possible in SR.' },
+      { term: 'Long-run equilibrium (tangency condition)', definition: 'Free entry attracts new firms → each firm\'s demand curve shifts left → until AR is tangent to AC → normal profit only. Output is below minimum efficient scale → excess capacity.' },
+      { term: 'Excess capacity', definition: 'In the long run, each firm produces below its minimum efficient scale — resources are wasted on product variety rather than productive efficiency.' },
+    ],
+    coreChain: 'Short run: firm differentiates product → faces downward-sloping demand → sets MR = MC → earns supernormal profit → new firms enter with similar differentiated products → demand curve for each firm shifts left → becomes more elastic (closer substitutes) → long run: AR tangent to AC → normal profit only → firm produces at output Q_LR where P > MC (allocatively inefficient) and P > minimum AC (productively inefficient) → excess capacity exists.',
+    evaluationPoints: [
+      'Allocatively and productively inefficient in the long run (unlike perfect competition) — BUT firms are forced to be responsive to consumers (product quality, innovation) to survive.',
+      'Excess capacity (producing below minimum efficient scale) appears wasteful — but consumers value variety. The welfare loss from inefficiency may be outweighed by consumer benefit from choice.',
+      'Advertising is a key feature: raises awareness, shifts demand right, makes demand less elastic — but advertising expenditure is a resource cost. Arms-race advertising may be wasteful.',
+      'In the long run, monopolistic competition delivers the same outcome as perfect competition in terms of profit (normal only), but NOT in terms of efficiency — examiners reward this distinction.',
+      'The long-run tangency result assumes frictionless entry — in practice, brand loyalty creates some barriers, allowing persistent above-normal profits for strong brands.',
+    ],
+    commonMistakes: [
+      'Drawing the long-run diagram with the demand curve crossing (not tangent to) the AC curve — it must be tangent (touching at one point) to show exactly normal profit.',
+      'Confusing monopolistic competition with monopoly — MC has many firms, free entry, and earns normal profit in LR; monopoly has barriers and can sustain supernormal profit.',
+    ],
+    examTraps: [
+      'Short run MC diagram looks like monopoly; long run looks different — the demand curve shifts left due to entry until tangency with AC. Draw BOTH if asked.',
+      'Excess capacity exists in the long run even when profit = normal — firms could lower costs by producing more, but entry has already driven them to the tangency point.',
+    ],
+    realWorldExamples: [
+      'Restaurants, hairdressers, clothing retailers, coffee shops — many firms, differentiated products, easy entry/exit, prices above competitive but normal profit in long run.',
+      'UK high street clothing retail: high brand differentiation (ASOS, Zara, H&M) → normal profits in long run but significant product variety for consumers.',
+    ],
+    howExaminersAskThis: [
+      '"Using a diagram, explain the short-run and long-run equilibrium of a firm in a monopolistically competitive market."',
+      '"Assess the view that monopolistic competition is always less efficient than perfect competition."',
+      '"Explain why a firm in a monopolistically competitive market can only earn normal profit in the long run."',
+    ],
+    synopticLinks: [
+      'P3: Product differentiation reduces competition — links to advertising, brand loyalty, and barriers to entry theory.',
+      'P3: Variety vs efficiency trade-off — a recurring theme in competition policy debates.',
+    ],
+    aStarApproach: 'Draw the short-run diagram (SR supernormal profit, MR = MC) and the long-run diagram (tangency of AR with AC, same MR = MC intersection) on separate graphs. Evaluate: is the excess capacity truly wasted? Use the concept of consumer surplus from variety to argue that some efficiency loss may be welfare-improving.',
+    likelyAngles: [
+      '"Evaluate the short-run and long-run performance of firms in monopolistically competitive markets."',
+      '"Compare the efficiency of monopolistic competition with that of perfect competition."',
+    ],
+  },
+
+  // ─── SPEC GAP: Contestable Markets ───────────────────────────────────────
+  {
+    id: 't3_contestable_markets',
+    theme: 'Theme 3',
+    papers: ['Paper 1', 'Paper 3'],
+    title: 'Contestable Markets',
+    examFrequency: 3,
+    paper3Weight: 2,
+    diagramIds: ['monopoly'],
+    keyTerms: [
+      { term: 'Contestable market', definition: 'A market where entry is free, exit is costless, and there are no sunk costs — so incumbent firms are disciplined by the THREAT of entry, even if there are currently few competitors.' },
+      { term: 'Sunk costs', definition: 'Costs that cannot be recovered on exit from a market (e.g. advertising, bespoke equipment, regulatory compliance costs). High sunk costs are the main barrier to contestability.' },
+      { term: 'Hit-and-run entry', definition: 'Where a new firm enters a profitable market, earns supernormal profit, then exits before the incumbent can retaliate — only possible if sunk costs are zero.' },
+      { term: 'Potential competition', definition: 'The threat of entry from firms outside the market — disciplines incumbent pricing even without actual rivals being present.' },
+      { term: 'Perfectly contestable market', definition: 'A theoretical extreme where sunk costs = 0, entry is instantaneous, and incumbents cannot react before new entrant makes profit — forces P = AC (normal profit only).' },
+    ],
+    coreChain: 'Market is highly contestable (low sunk costs, easy entry/exit) → threat of hit-and-run entry → incumbent firm faces competition from potential entrants → to deter entry, incumbent sets price at competitive level (P = AC, normal profit) → supernormal profit attracts entry → entry erodes profit → even a monopolist in a perfectly contestable market behaves competitively → market outcomes improve WITHOUT large number of firms.',
+    evaluationPoints: [
+      'Perfectly contestable markets are theoretical — ALL real markets have some sunk costs. The concept is most useful as a spectrum: markets are MORE or LESS contestable, not perfectly so.',
+      'Internet and digital markets have increased contestability in many sectors — software, media streaming, e-commerce have low sunk costs compared to traditional industries.',
+      'Aviation limited contestability: airport slots, gate fees, aircraft purchases all have sunk costs — Ryanair\'s entry to UK routes improved contestability but did not eliminate incumbents\' advantage.',
+      'Policy implication: regulators should focus on REMOVING BARRIERS TO ENTRY (sunk costs, regulations) rather than just the number of firms — a monopoly in a contestable market may not harm consumers.',
+      'Limit pricing: incumbent may deliberately set price just below the level that makes entry profitable — prevents entry but sacrifices some profit.',
+    ],
+    commonMistakes: [
+      'Confusing contestability with competition — a market can have ONE firm (monopoly) yet still be contestable if sunk costs are low and entry is free.',
+      'Saying sunk costs are fixed costs — fixed costs can be recovered on exit (e.g. sell a factory); sunk costs CANNOT be recovered.',
+    ],
+    examTraps: [
+      'Examiners often test whether you can apply contestability to a specific industry — always assess the level of sunk costs and barriers to entry/exit for that industry.',
+      'A market with many firms is NOT automatically more contestable than one with few — contestability depends on sunk costs and entry conditions, not firm numbers.',
+    ],
+    realWorldExamples: [
+      'App stores / digital markets: near-zero sunk costs for new apps → highly contestable → firms compete on quality not price → BUT platform fees and algorithms create new barriers.',
+      'UK bus markets: deregulated in 1986 under contestability theory → mixed results — local monopolies persist due to network sunk costs (bus depots, routes) despite free entry.',
+      'Electricity generation: new entrants face large sunk costs in power station construction — limited contestability despite deregulation.',
+    ],
+    howExaminersAskThis: [
+      '"Explain how the theory of contestable markets can be used to justify a policy of deregulation."',
+      '"Assess the view that a market dominated by one firm will always produce outcomes that harm consumers."',
+      '"Evaluate the significance of sunk costs in determining the level of competition in a market."',
+    ],
+    synopticLinks: [
+      'P3: Contestability links to competition policy — regulators use barrier-removal (deregulation) rather than forced break-up when markets are contestable.',
+      'P3: Globalisation increases contestability of many domestic markets by allowing foreign entry — reduces monopoly power.',
+    ],
+    aStarApproach: 'Apply contestability on a spectrum — never say a market is "perfectly contestable." Identify the specific sunk costs in the market being discussed, assess how technology or regulation changes them, then evaluate whether behaviour is closer to competitive or monopolistic. Use limit pricing as evidence that incumbents recognise the contestability threat.',
+    likelyAngles: [
+      '"Evaluate the usefulness of the theory of contestable markets as a basis for competition policy."',
+      '"Assess the extent to which digital markets are contestable."',
+    ],
+  },
 ];

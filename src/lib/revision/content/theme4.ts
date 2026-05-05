@@ -221,4 +221,58 @@ export const THEME4_TOPICS: TopicRevision[] = [
     aStarApproach: 'Compare ELG and ISI using specific evidence. Evaluate whether ELG is replicable in current geopolitical context (US-China decoupling limits market access that was available to earlier developers).',
     likelyAngles: ['"Evaluate the view that export-led growth is the most effective development strategy for emerging economies."'],
   },
+
+  // ─── SPEC GAP: Terms of Trade ─────────────────────────────────────────────
+  {
+    id: 't4_terms_of_trade',
+    theme: 'Theme 4',
+    papers: ['Paper 2', 'Paper 3'],
+    title: 'Terms of Trade',
+    examFrequency: 3,
+    paper3Weight: 3,
+    diagramIds: ['exchange_rate'],
+    keyTerms: [
+      { term: 'Terms of trade (ToT)', definition: 'ToT = (Index of export prices / Index of import prices) × 100. Measures the relative price of exports in terms of imports — how many imports each unit of exports buys.' },
+      { term: 'Improvement in ToT', definition: 'ToT index rises: export prices rise relative to import prices → each unit of exports buys MORE imports → purchasing power of exports improves.' },
+      { term: 'Deterioration in ToT', definition: 'ToT index falls: export prices fall relative to import prices → each unit of exports buys FEWER imports → purchasing power of exports worsens.' },
+      { term: 'Commodity terms of trade', definition: 'For countries exporting raw materials: commodity price boom improves ToT; price crash deteriorates it. Highly volatile for resource-dependent economies.' },
+      { term: 'Marshall-Lerner condition', definition: 'A depreciation improves the current account ONLY IF the sum of PED for exports and PED for imports exceeds 1 (|PEDx| + |PEDm| > 1). In the short run this often fails, causing the J-curve.' },
+      { term: 'J-curve effect', definition: 'After depreciation, current account WORSENS initially (import costs rise in £, export volumes slow to respond) before IMPROVING as volumes adjust — the time path traces a J shape.' },
+    ],
+    coreChain: 'Exchange rate depreciates (£ falls) → UK export prices fall in foreign currency → import prices rise in sterling → in SHORT RUN: PED is inelastic (contracts fixed) → import bill rises more than export revenue rises → current account WORSENS (J-curve trough) → in LONG RUN: if ML condition met, export volume rises (cheaper for foreigners) and import volume falls (more expensive for UK) → current account IMPROVES → overall path = J-curve shape.',
+    evaluationPoints: [
+      'The Marshall-Lerner condition determines whether depreciation actually helps: if demand for exports and imports is inelastic (|PEDx| + |PEDm| < 1), depreciation WORSENS the current account.',
+      'The J-curve delay can be politically damaging: depreciation causes pain before any gain — governments may abandon exchange rate policy before the improvement materialises.',
+      'Improving terms of trade sounds good but may harm competitiveness: if ToT improves because UK exports become expensive, overseas buyers switch away → exports fall in volume → current account may worsen.',
+      'Commodity-exporting developing economies are vulnerable to ToT shocks: a fall in commodity prices (ToT deterioration) causes major macroeconomic instability (Prebisch-Singer hypothesis).',
+      'For the UK: Sterling depreciation post-2016 Brexit vote improved ToT in the sense that £ import costs rose (worsening for consumers) but export prices fell (potentially improving volume) — complex, ambiguous effect.',
+    ],
+    commonMistakes: [
+      'Confusing an improvement in ToT (exports buy more imports = good for standard of living) with a deterioration — higher export prices sound bad but mean you get more imports per unit exported.',
+      'Assuming depreciation always helps the current account — this ignores the Marshall-Lerner condition and J-curve.',
+    ],
+    examTraps: [
+      'ToT calculation: if export price index rises from 100 to 110 and import price index rises from 100 to 115, ToT = (110/115) × 100 = 95.7 — a DETERIORATION despite both rising.',
+      '"Improvement" in ToT is NOT always good: exporters may lose volume if their prices become uncompetitive — evaluate context carefully.',
+    ],
+    realWorldExamples: [
+      'Oil-exporting nations (Saudi Arabia, Norway): 2014 oil price crash → ToT deteriorated sharply → GDP falls, budget deficits emerge despite no change in domestic policies.',
+      'UK post-Brexit depreciation (2016): sterling fell 15% → UK import prices rose → living standards fell for import-dependent households despite no improvement in current account (J-curve).',
+      'China: terms of trade generally improved as it moved up value chains from raw materials to manufactured goods to technology — a deliberate development strategy.',
+    ],
+    howExaminersAskThis: [
+      '"Calculate the terms of trade using the data provided and explain whether this represents an improvement or deterioration."',
+      '"Using the concept of the Marshall-Lerner condition, evaluate the likely effect of a depreciation of the pound on the UK current account."',
+      '"Explain the J-curve effect and assess its significance for exchange rate policy."',
+    ],
+    synopticLinks: [
+      'P3: Terms of trade connects exchange rates, current account, inflation, and economic development — a high-value synoptic topic.',
+      'P3: Prebisch-Singer hypothesis: developing countries specialising in commodities face long-run ToT deterioration vs manufactured goods — argument for industrial policy.',
+    ],
+    aStarApproach: 'Draw the J-curve diagram clearly (time on x-axis, current account balance on y-axis, showing initial deterioration then improvement). Evaluate whether the ML condition is likely to be met for the specific country in the question. For developing economies, link ToT deterioration to the Prebisch-Singer hypothesis and structural constraints on development.',
+    likelyAngles: [
+      '"Evaluate the likely effects of a significant depreciation of the pound on the UK\'s current account position."',
+      '"Assess the view that an improvement in the terms of trade always benefits an economy."',
+    ],
+  },
 ];

@@ -346,4 +346,111 @@ export const THEME2_TOPICS: TopicRevision[] = [
     aStarApproach: 'Draw both SRPC and LRPC. Evaluate whether the trade-off holds using the expectations-augmented model. Use the real-world context to assess whether inflation expectations are anchored.',
     likelyAngles: ['"Evaluate the view that there is a permanent trade-off between inflation and unemployment in the UK."'],
   },
+
+  // ─── SPEC GAP: Circular Flow of Income ───────────────────────────────────
+  {
+    id: 't2_circular_flow',
+    theme: 'Theme 2',
+    papers: ['Paper 2', 'Paper 3'],
+    title: 'Circular Flow of Income',
+    examFrequency: 3,
+    paper3Weight: 3,
+    diagramIds: ['multiplier'],
+    keyTerms: [
+      { term: 'Circular flow', definition: 'A model showing flows of income, output and spending between households and firms, and between the domestic economy and the rest of the world.' },
+      { term: 'Injections (J)', definition: 'Flows of spending into the circular flow from outside: Investment (I), Government spending (G), Exports (X). Each increases national income.' },
+      { term: 'Withdrawals (W)', definition: 'Leakages from the circular flow: Saving (S), Taxation (T), Imports (M). Each reduces national income.' },
+      { term: 'National income equilibrium', definition: 'Achieved when injections (I+G+X) = withdrawals (S+T+M). At equilibrium, national income is stable — but not necessarily at full employment.' },
+      { term: 'Multiplier (k)', definition: 'k = 1 / (1 − MPC) = 1 / MPW. The ratio by which an initial injection increases final national income. If MPC = 0.8, k = 5.' },
+      { term: 'Marginal propensity to consume (MPC)', definition: 'The fraction of additional income spent on consumption. MPC + MPS + MPT + MPM = 1.' },
+    ],
+    coreChain: 'Government increases G by £10bn → injection into circular flow → households receive income → spend fraction (MPC) → firms receive revenue → pay households → another round of spending → process repeats → final increase in national income = £10bn × k → equilibrium restored when S+T+M = I+G+X again at a higher income level.',
+    evaluationPoints: [
+      'Equilibrium J = W does not mean full employment — the economy can be in equilibrium with a deflationary gap (below full employment).',
+      'The multiplier is smaller in an open economy with high MPM (import propensity) and high MPT (tax propensity) — the UK has a relatively small multiplier (~1.3) due to high leakages.',
+      'Time lags: multiplier effects take time to work through the economy — short-run fiscal stimulus may not boost income before political cycle ends.',
+      'If the economy is near full capacity, additional injections cause inflation rather than real income growth (the inflationary gap).',
+      'MPC may be lower for the wealthy — income redistribution to lower-income households raises MPC and therefore the multiplier (progressive taxation argument for fiscal policy).',
+    ],
+    commonMistakes: [
+      'Saying J = W means the economy is at full employment — equilibrium can occur at any level of output.',
+      'Confusing the MPC with the multiplier — MPC is a fraction (0–1), the multiplier is derived from it.',
+    ],
+    examTraps: [
+      'Multiplier = 1/(1-MPC) ONLY in a closed economy with no government. In reality: k = 1/(MPS + MPT + MPM) = 1/MPW.',
+      'If MPC = 0.75, the multiplier is 4 — examiners test whether you can calculate this quickly.',
+    ],
+    realWorldExamples: [
+      '2008 financial crisis: collapse in investment (injection) → circular flow contracted → multiplied into large falls in GDP and employment.',
+      'COVID-19 furlough scheme: government injection of £70bn maintained circular flow, preventing deeper recession.',
+    ],
+    howExaminersAskThis: [
+      '"Using the circular flow model, explain the likely macroeconomic effects of a fall in investment."',
+      '"Calculate the multiplier and the final change in national income from the data provided."',
+      '"Explain why an injection of £5bn does not simply raise national income by £5bn."',
+    ],
+    synopticLinks: [
+      'P3: Circular flow connects micro spending decisions to macro outcomes — household MPC links consumer theory to national income.',
+      'P3: Multiplier justifies Keynesian fiscal stimulus — government spending has amplified macroeconomic effects.',
+    ],
+    aStarApproach: 'Draw the circular flow diagram with sectors (households, firms, banks, government, overseas). Calculate the multiplier accurately and evaluate why the actual multiplier in the UK is smaller than simple models suggest (high MPM, MPT). Assess whether the economy has spare capacity before concluding that injection boosts real output.',
+    likelyAngles: [
+      '"Using the multiplier concept, assess the effectiveness of a government infrastructure spending programme."',
+      '"Explain how a rise in savings can lead to a fall in national income."',
+    ],
+  },
+
+  // ─── SPEC GAP: Economic Growth ────────────────────────────────────────────
+  {
+    id: 't2_economic_growth',
+    theme: 'Theme 2',
+    papers: ['Paper 2', 'Paper 3'],
+    title: 'Economic Growth — Causes, Benefits, Costs & Limits',
+    examFrequency: 4,
+    paper3Weight: 4,
+    diagramIds: ['ppf', 'ad_as'],
+    keyTerms: [
+      { term: 'Economic growth', definition: 'An increase in real GDP over time — measured as the % change in real GDP per year. Can be actual (using spare capacity) or potential (outward PPF shift).' },
+      { term: 'Actual growth', definition: 'Closing the output gap — using previously idle resources to increase real output. Shown as rightward movement toward the PPF.' },
+      { term: 'Potential growth', definition: 'Increasing the productive capacity of the economy — shown as an outward shift of the PPF or rightward shift of LRAS.' },
+      { term: 'Output gap', definition: 'The difference between actual and potential GDP. Negative output gap = spare capacity. Positive output gap = economy overheating above potential.' },
+      { term: 'GDP per capita', definition: 'GDP divided by population — a measure of average living standards, though it ignores distribution of income.' },
+      { term: 'Sustainable growth', definition: 'Growth that does not deplete natural capital faster than it regenerates, and does not create future economic instability (e.g. through debt or environmental damage).' },
+    ],
+    coreChain: 'Supply-side improvement (technology, human capital, capital investment) → LRAS shifts right → potential output increases → productive capacity rises → if AD rises to match → actual GDP increases → GDP per capita rises → tax revenues rise → government can fund public services → living standards improve. BUT: growth may also → carbon emissions rise, income inequality widen, structural unemployment from creative destruction.',
+    evaluationPoints: [
+      'GDP is a poor measure of welfare: it ignores income distribution (rising GDP with rising Gini = fewer people benefit), unpaid work (household production, volunteering), environmental degradation, and leisure time.',
+      'Short-run vs long-run growth: demand-side stimulus causes actual growth using spare capacity, but sustainable potential growth requires supply-side investment.',
+      'Growth and inequality: trickle-down economics assumes growth benefits all, but empirical evidence (Piketty) shows capital income grows faster than labour income — Gini often rises with growth.',
+      'Environmental trade-off: Kuznets curve suggests countries initially pollute more as they grow, then clean up — but climate change may not follow this pattern.',
+      'Creative destruction (Schumpeter): technological growth destroys old industries (structural unemployment) but creates new ones — the transition is painful.',
+    ],
+    commonMistakes: [
+      'Confusing actual growth (closing output gap) with potential growth (outward PPF shift) — they have different causes and policy implications.',
+      'Assuming high GDP per capita means high equality or welfare — ignores Gini coefficient, HDI, environmental quality.',
+    ],
+    examTraps: [
+      'A rise in nominal GDP is NOT necessarily real growth — strip out inflation using the GDP deflator to find real GDP.',
+      '"Economic growth" in an exam question usually refers to REAL GDP — always specify this.',
+    ],
+    realWorldExamples: [
+      'UK trend growth rate: approximately 2–2.5% per year pre-2008; fell to ~1.5% after the financial crisis due to weak productivity growth.',
+      'China: 9–10% real GDP growth 2000–2015 through capital accumulation and technology transfer — but accompanied by severe environmental degradation and rising inequality.',
+      'Nordic countries: moderate growth rates but high HDI scores — suggests growth quality matters as much as quantity.',
+    ],
+    howExaminersAskThis: [
+      '"Assess the likely economic effects of an increase in the rate of economic growth on different stakeholders."',
+      '"Evaluate the view that economic growth always improves living standards."',
+      '"Distinguish between actual and potential economic growth, using a PPF diagram."',
+    ],
+    synopticLinks: [
+      'P3: Growth links to inequality (Lorenz curve, Gini), environment (externalities), monetary/fiscal policy trade-offs.',
+      'P3: LRAS (potential growth) links supply-side policy to long-run output — infrastructure, education, R&D.',
+    ],
+    aStarApproach: 'Distinguish actual vs potential growth in your answer using PPF/AD-AS diagrams. For evaluation, use a specific measure of welfare beyond GDP (HDI, Gini, genuine savings). Conclude by evaluating whether the type of growth (export-led vs consumption-led; sustainable vs debt-financed) matters more than the rate.',
+    likelyAngles: [
+      '"Evaluate the view that economic growth is always beneficial for an economy."',
+      '"Assess the most appropriate policies to achieve sustainable economic growth in the UK."',
+    ],
+  },
 ];
