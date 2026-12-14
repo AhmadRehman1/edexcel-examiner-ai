@@ -13,7 +13,7 @@ It was shared informally with around 20 A-Level students (tutees and friends) an
 - Flags common weaknesses (12 types), then writes a model answer and explains what it would take to reach the next level
 
 **Revision**
-- 87 topics covering all four themes of the spec, each with key terms, analysis chains, evaluation points and common exam traps
+- 64 topics covering all four themes of the spec, each with key terms, analysis chains, evaluation points and common exam traps
 - Diagrams for the core models (AD/AS, externalities, monopsony, Lorenz curve, Phillips curve and others)
 - Downloadable revision PDFs for each theme (`revision-pdfs/`)
 
